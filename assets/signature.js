@@ -59,7 +59,7 @@ if (motion.matches && 'IntersectionObserver' in window && 'animate' in Element.p
       if (!entry.isIntersecting) continue;
       observer.unobserve(entry.target);
       if (motion.matches && !entry.target.contains(document.activeElement)) {
-        entry.target.animate([{ transform: 'translateY(14px)' }, { transform: 'none' }],
+        entry.target.animate([{ transform: 'translateY(8px)', opacity: .92 }, { transform: 'none', opacity: 1 }],
           { duration: 420, easing: 'cubic-bezier(.22,.61,.36,1)' });
       }
     }

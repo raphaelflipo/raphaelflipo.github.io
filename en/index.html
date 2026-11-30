@@ -35,10 +35,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <script src="/assets/menu.js?v=5" defer></script>
   <link rel="stylesheet" href="/assets/portfolio-v4.css?v=4.1">
-  <link rel="stylesheet" href="/assets/signature.css?v=5">
-  <script type="module" src="/assets/signature.js?v=5"></script>
+  <link rel="stylesheet" href="/assets/signature.css?v=6">
+  <script type="module" src="/assets/signature.js?v=6"></script>
 </head>
-<body class="portfolio signature-home">
+<body class="portfolio signature-home rf-refresh">
   <a class="rf-skip" href="#contenu">Skip to content</a>
   <header class="rf-header">
     <div class="rf-shell rf-header__inner">
@@ -72,17 +72,14 @@
         <p class="portfolio-hero__role">Sales and digital marketing in Lille</p>
         <p class="rf-lead" itemprop="description">I’m a Sales and Marketing Assistant at Florimond Desprez alongside my studies at the University of Lille. In my own time, I develop applications and recreate Formula 1 cars in Blender.</p>
         <div class="rf-actions">
-          <a class="rf-btn" href="#projets">Explore my projects</a>
-          <a class="rf-btn rf-btn--outline" href="/cv/en/">Read my CV</a>
-          <a class="rf-link" href="#contact">Get in touch</a>
+          <a class="rf-btn" href="/cv/en/">Read my CV</a>
+          <a class="rf-btn rf-btn--outline" href="#projets">Explore my projects</a>
+          <a class="rf-btn rf-btn--outline" href="#contact">Get in touch</a>
         </div>
       </div>
       <div class="rf-launch portfolio-portrait">
         <!-- À COMPLÉTER / TODO: remplacer le texte par une image avec alt, width et height. -->
-        <svg class="portfolio-portrait__initials" aria-hidden="true" focusable="false" viewBox="0 0 480 320" width="100%" height="100%" preserveAspectRatio="xMaxYMid meet">
-          <rect x="221" y="28" width="227" height="264" rx="28" fill="#163c2a"/>
-          <text x="334.5" y="179" fill="#eff7f0" font-family="Arial, sans-serif" font-size="58" text-anchor="middle">RF</text>
-        </svg>
+        <span class="portfolio-portrait__initials" aria-hidden="true">RF</span>
       </div>
     </section>
 
@@ -127,6 +124,7 @@
           </article>
         </div>
       </section>
+      <div class="portfolio-showcase">
       <section class="portfolio-group" id="collection-mercedes" aria-labelledby="titre-modeles">
         <article class="portfolio-card collection-other">
           <div class="portfolio-card__media">
@@ -149,25 +147,26 @@
           <p class="portfolio-card__tools">CAD · STEP · GLB</p>
         </div>
       </article>
+      </div>
     </section>
 
     <section class="rf-section rf-section--tint" id="competences" aria-labelledby="titre-competences">
       <div class="rf-shell">
         <div class="rf-section__head"><h2 id="titre-competences">Skills</h2></div>
         <div class="rf-grid portfolio-skills">
-          <article class="rf-panel"><h3>Sales and customer relationships</h3><p>Field prospecting, customer advice and follow-up in both B2B and B2C.</p>
+          <article class="rf-panel"><h3><svg class="portfolio-skill-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z M8 7V4h8v3 M3 12h18"/></svg> Sales and customer relationships</h3><p>Field prospecting, customer advice and follow-up in both B2B and B2C.</p>
             <p>In practice · <a href="#brasserie-des-lys">Brasserie des Lys</a></p>
             <ul class="portfolio-tags" aria-label="Tools"><li>CRM</li><li>Excel</li></ul>
           </article>
-          <article class="rf-panel"><h3>Marketing and communications</h3><p>I prepare sales materials, photos and videos. I study digital marketing, e-business and entrepreneurship at the IUT de Roubaix.</p>
+          <article class="rf-panel"><h3><svg class="portfolio-skill-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l11 5V5L7 10H3z M7 14l2 6 M21 9v6"/></svg> Marketing and communications</h3><p>I prepare sales materials, photos and videos. I study digital marketing, e-business and entrepreneurship at the IUT de Roubaix.</p>
             <p>In practice · <a href="#florimond-desprez">Florimond Desprez</a></p>
             <ul class="portfolio-tags" aria-label="Tools"><li>Canva</li><li>Excel</li></ul>
           </article>
-          <article class="rf-panel"><h3>Software development</h3><p>Swift is the language I use most. I also work with C++ and QML on La Boussole and have a foundation in C, Java, HTML, CSS and PHP.</p>
+          <article class="rf-panel"><h3><svg class="portfolio-skill-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg> Software development</h3><p>Swift is the language I use most. I also work with C++ and QML on La Boussole and have a foundation in C, Java, HTML, CSS and PHP.</p>
             <p>In practice · <a href="/la-boussole/en/">La Boussole</a></p>
             <ul class="portfolio-tags" aria-label="Tools"><li>Swift</li><li>C++</li><li>QML</li></ul>
           </article>
-          <article class="rf-panel"><h3>3D modelling</h3><p>I use visual references to model in Blender and export my work in GLB format so it can be explored on the web.</p>
+          <article class="rf-panel"><h3><svg class="portfolio-skill-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg> 3D modelling</h3><p>I use visual references to model in Blender and export my work in GLB format so it can be explored on the web.</p>
             <p>In practice · <a href="/en/studio-3d/">3D studio</a></p>
             <ul class="portfolio-tags" aria-label="Tools"><li>Blender</li><li>GLB</li></ul>
           </article>
