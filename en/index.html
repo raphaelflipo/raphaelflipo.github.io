@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action https://api.web3forms.com/submit; frame-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#163c2a">
-  <title>Raphaël Flipo | Sales and software development in Lille</title>
-  <meta name="description" content="Portfolio of Raphaël Flipo, who works in sales and develops software in Lille. Explore La Boussole, Jarvis, four Mercedes F1 models in 3D and my CV.">
+  <title>Raphaël Flipo | Sales and Marketing Assistant in Lille</title>
+  <meta name="description" content="Sales and Marketing Assistant at Florimond Desprez and a student at IUT de Roubaix. Explore my projects and CV.">
   <meta name="author" content="Raphaël Flipo">
   <link rel="canonical" href="https://raphaelflipo.github.io/en/">
   <link rel="alternate" hreflang="fr" href="https://raphaelflipo.github.io/">
@@ -25,7 +25,7 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:site_name" content="Raphaël Flipo">
-  <meta property="og:title" content="Raphaël Flipo | Sales and software development in Lille">
+  <meta property="og:title" content="Raphaël Flipo | Sales and Marketing Assistant in Lille">
   <meta property="og:description" content="Sales, software development and 3D modelling in Lille. Explore La Boussole, Jarvis and my Formula 1 models.">
   <meta property="og:url" content="https://raphaelflipo.github.io/en/">
   <meta property="og:image" content="https://raphaelflipo.github.io/img/og.jpg">
@@ -35,10 +35,46 @@
   <meta name="twitter:card" content="summary_large_image">
   <script src="/assets/menu.js?v=5" defer></script>
   <link rel="stylesheet" href="/assets/portfolio-v4.css?v=4.1">
-  <link rel="stylesheet" href="/assets/signature.css?v=5">
-  <script type="module" src="/assets/signature.js?v=5"></script>
+  <link rel="stylesheet" href="/assets/signature.css?v=6">
+  <script type="module" src="/assets/signature.js?v=6"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://raphaelflipo.github.io/en/",
+    "inLanguage": "en",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://raphaelflipo.github.io/#raphael-flipo",
+      "name": "Raphaël Flipo",
+      "url": "https://raphaelflipo.github.io/",
+      "jobTitle": "Sales and Marketing Assistant",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lille",
+        "addressCountry": "FR"
+      },
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "IUT de Roubaix",
+        "parentOrganization": {
+          "@type": "CollegeOrUniversity",
+          "name": "Université de Lille"
+        }
+      },
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Florimond Desprez"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/raphaelflipo",
+        "https://github.com/raphaelflipo"
+      ]
+    }
+  }
+  </script>
 </head>
-<body class="portfolio signature-home">
+<body class="portfolio signature-home rf-refresh">
   <a class="rf-skip" href="#contenu">Skip to content</a>
   <header class="rf-header">
     <div class="rf-shell rf-header__inner">
@@ -60,36 +96,26 @@
       </div>
     </div>
   </header>
-  <main id="contenu" tabindex="-1" itemscope itemtype="https://schema.org/ProfilePage">
-    <section class="rf-shell rf-hero" aria-labelledby="titre" itemprop="mainEntity" itemscope itemtype="https://schema.org/Person" itemref="profils-publics">
-      <link itemprop="url" href="https://raphaelflipo.github.io/">
+  <main id="contenu" tabindex="-1">
+    <section class="rf-shell rf-hero" aria-labelledby="titre">
       <div class="rf-hero__copy">
-        <meta itemprop="name" content="Raphaël Flipo">
-        <p class="rf-launch-label">SALES · DEVELOPMENT · LILLE</p>
+        <p class="rf-launch-label">PROFESSIONAL PORTFOLIO</p>
         <h1 id="titre">Raphaël Flipo<span>.</span></h1>
-        <meta itemprop="jobTitle" content="Sales and Marketing Assistant">
-        <p class="portfolio-hero__role">Sales and software development in Lille</p>
-        <p class="rf-lead" itemprop="description">I’m a Sales and Marketing Assistant at Florimond Desprez alongside my studies at the University of Lille. In my own time, I develop applications and recreate Formula 1 cars in Blender.</p>
+        <!-- À COMPLÉTER / UPDATE: objectif professionnel -->
+        <p class="portfolio-hero__role">Sales and digital marketing in Lille</p>
+        <p class="rf-lead">I’m a Sales and Marketing Assistant at Florimond Desprez alongside my studies at the University of Lille. In my own time, I develop applications and recreate Formula 1 cars in Blender.</p>
         <div class="rf-actions">
-          <a class="rf-btn" href="#projets">Explore my projects</a>
-          <a class="rf-btn rf-btn--outline" href="/cv/en/">Read my CV</a>
-          <a class="rf-link" href="mailto:r.flipob@gmail.com">Email me</a>
+          <a class="rf-btn" href="/cv/en/">Read my CV</a>
+          <a class="rf-btn rf-btn--outline" href="#projets">Explore my projects</a>
+          <a class="rf-btn rf-btn--outline" href="#contact">Get in touch</a>
         </div>
       </div>
-      <figure class="rf-launch">
-        <picture>
-          <source media="(max-width: 720px)" srcset="/mercedes-w16/studio-800.webp">
-          <img src="/mercedes-w16/studio.webp" alt="Blender reconstruction of the Mercedes W16 in Melbourne" width="1440" height="810" fetchpriority="high">
-        </picture>
-        <figcaption><a href="/en/studio-3d/">W16 · Melbourne 2025 <span aria-hidden="true">↗</span></a></figcaption>
-      </figure>
+      <div class="rf-launch portfolio-portrait">
+        <!-- À COMPLÉTER / TODO: remplacer le texte par une image avec alt, width et height. -->
+        <span class="portfolio-portrait__initials" aria-hidden="true">RF</span>
+      </div>
     </section>
 
-    <nav class="rf-shell signature-index" aria-label="Explore the portfolio">
-      <a href="#parcours">Professional background</a>
-      <a href="#projets">Software projects</a>
-      <a href="#collection-mercedes">Formula 1 studio</a>
-    </nav>
     <section class="rf-shell rf-section rf-projects" id="projets" aria-labelledby="titre-projets">
       <div class="rf-section__head"><h2 id="titre-projets">My projects</h2></div>
     <div class="rf-project-shortcuts"><a class="rf-link" href="/en/projets/">Browse all projects</a><button type="button" class="rf-shortcut-button" data-search-open hidden>Quick search <kbd aria-hidden="true">⌘ K</kbd></button></div>
@@ -107,6 +133,10 @@
               <h4><a href="/la-boussole/en/">La Boussole</a></h4>
               <p>A carpooling app to see who is driving, who needs a seat and where to meet before a scout weekend.</p>
               <p class="portfolio-card__tools">C++ · Qt / QML · Firebase</p>
+              <p><strong>Status</strong> Version 1.0 · public demo (fictional data) · cross-platform · <strong>My role</strong> Design and development</p>
+              <p>The web demo is public and uses fictional data. The native apps are still being tested and are available by invitation only.</p>
+              <!-- À COMPLÉTER / TODO: URL et libellé de démo, vidéo ou GitHub (La Boussole). -->
+              <a class="rf-btn rf-btn--outline" href="/la-boussole/en/">Explore La Boussole</a>
             </div>
           </article>
           <article class="portfolio-card signature-product" data-reveal>
@@ -120,65 +150,26 @@
               <h4><a href="/en/jarvis/">Jarvis</a></h4>
               <p>A conversational assistant that runs on the device and requires no account. The Mac version also works with local files.</p>
               <p class="portfolio-card__tools">Swift · Python · MLX</p>
+              <!-- À COMPLÉTER / TODO: ajouter le statut de Jarvis avant le rôle dès confirmation. -->
+              <p><strong>My role</strong> Design and development</p>
+              <!-- À COMPLÉTER / TODO: URL et libellé de démo, vidéo ou GitHub (Jarvis). -->
+              <a class="rf-btn rf-btn--outline" href="/en/jarvis/">Explore Jarvis</a>
             </div>
           </article>
         </div>
       </section>
+      <div class="portfolio-showcase">
       <section class="portfolio-group" id="collection-mercedes" aria-labelledby="titre-modeles">
-        <div class="collection-heading">
-          <h3 class="portfolio-group__title" id="titre-modeles">Mercedes in Formula 1 · 2022–2025</h3>
-          <div class="portfolio-collection-links">
-            <a class="rf-link" href="/en/mercedes-w16/composants/">Explore the components</a>
-            <a class="collection-compare" href="/en/studio-3d/">Visit the 3D studio <span aria-hidden="true">↗</span></a>
-            <a class="rf-link" href="/en/mercedes-comparateur/?gauche=w15&amp;droite=w16">Compare the cars</a>
+        <article class="portfolio-card collection-other">
+          <div class="portfolio-card__media">
+            <img src="/mercedes-w16/studio-800.webp" alt="Blender render of the Mercedes W16 in Melbourne" width="800" height="450" loading="lazy" decoding="async">
           </div>
-        </div>
-        <ol class="portfolio-grid portfolio-grid--models portfolio-grid--mercedes mercedes-timeline signature-models">
-          <li class="portfolio-card">
-            <div class="portfolio-card__media">
-              <img src="/img/mercedes-w13.webp" alt="Blender render of the Mercedes-AMG W13 in Bahrain" width="1152" height="633" loading="lazy" decoding="async">
-            </div>
-            <div class="portfolio-card__copy">
-              <p class="mercedes-year"><time datetime="2022">2022</time></p>
-              <h4><a href="/en/mercedes-w13/">Mercedes-AMG W13</a></h4>
-              <p>Bahrain 2022. The narrow sidepods leave very little bodywork around the cooling inlets.</p>
-              <p class="mercedes-source"><a href="https://www.formula1.com/en/latest/article/analysis-a-first-look-at-mercedes-astonishing-new-update-for-the-official.3BKri90fPodxyRfiY2Xayl" hreflang="en">2022 design analysis · W13</a></p>
-            </div>
-          </li>
-          <li class="portfolio-card">
-            <div class="portfolio-card__media">
-              <img src="/mercedes-w14/studio-800.webp" alt="Blender render of the Mercedes-AMG W14 in Monaco" width="800" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="portfolio-card__copy">
-              <p class="mercedes-year"><time datetime="2023">2023</time></p>
-              <h4><a href="/en/mercedes-w14/">Mercedes-AMG W14</a></h4>
-              <p>Monaco 2023. Mercedes widened and raised the sidepod inlets and revised the floor fences.</p>
-              <p class="mercedes-source"><a href="https://www.fia.com/sites/default/files/07_mco_car_presentation_submissions.pdf" hreflang="en">FIA submission · W14</a></p>
-            </div>
-          </li>
-          <li class="portfolio-card">
-            <div class="portfolio-card__media">
-              <img src="/mercedes-w15/studio-800.webp" alt="Blender render of the Mercedes-AMG W15 in Bahrain" width="800" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="portfolio-card__copy">
-              <p class="mercedes-year"><time datetime="2024">2024</time></p>
-              <h4><a href="/en/mercedes-w15/">Mercedes-AMG W15</a></h4>
-              <p>Bahrain 2024. Triangular inlets, a cockpit placed further back and pushrod rear suspension.</p>
-              <p class="mercedes-source"><a href="https://www.fia.com/sites/default/files/decision-document/2024%20Bahrain%20Grand%20Prix%20-%20Car%20Display%20Procedure.pdf" hreflang="en">FIA submission · W15</a></p>
-            </div>
-          </li>
-          <li class="portfolio-card">
-            <div class="portfolio-card__media">
-              <img src="/mercedes-w16/studio-800.webp" alt="Blender render of the Mercedes-AMG W16 in Melbourne" width="800" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="portfolio-card__copy">
-              <p class="mercedes-year"><time datetime="2025">2025</time></p>
-              <h4><a href="/en/mercedes-w16/">Mercedes-AMG W16</a></h4>
-              <p>Melbourne 2025. A vertical inlet appears next to the horizontal inlet, with a deeper sidepod undercut.</p>
-              <p class="mercedes-source"><a href="https://www.fia.com/system/files/decision-document/2025_australian_grand_prix_-_car_presentation_submissions.pdf" hreflang="en">FIA submission · W16</a></p>
-            </div>
-          </li>
-        </ol>
+          <div class="portfolio-card__copy">
+            <h3 id="titre-modeles">Mercedes in Formula 1 · 2022–2025</h3>
+            <p>Four race cars modelled in Blender, from the W13 to the W16.</p>
+            <a class="rf-btn rf-btn--outline" href="/en/studio-3d/">Visit the 3D studio</a>
+          </div>
+        </article>
       </section>
       <article class="portfolio-card collection-other">
         <div class="portfolio-card__media">
@@ -190,31 +181,98 @@
           <p class="portfolio-card__tools">CAD · STEP · GLB</p>
         </div>
       </article>
+      </div>
     </section>
 
     <section class="rf-section rf-section--tint" id="competences" aria-labelledby="titre-competences">
       <div class="rf-shell">
         <div class="rf-section__head"><h2 id="titre-competences">Skills</h2></div>
         <div class="rf-grid portfolio-skills">
-          <article class="rf-panel"><h3>Sales and customer relationships</h3><p>Field prospecting, customer advice and follow-up in both B2B and B2C.</p></article>
-          <article class="rf-panel"><h3>Marketing and communications</h3><p>I prepare sales materials, photos and videos. I study digital marketing, e-business and entrepreneurship at the IUT de Roubaix.</p></article>
-          <article class="rf-panel"><h3>Software development</h3><p>Swift is the language I use most. I also work with C++ and QML on La Boussole and have a foundation in C, Java, HTML, CSS and PHP.</p></article>
-          <article class="rf-panel"><h3>3D modelling</h3><p>I use visual references to model in Blender and export my work in GLB format so it can be explored on the web.</p></article>
+          <article class="rf-panel"><h3><svg class="portfolio-skill-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z M8 7V4h8v3 M3 12h18"/></svg> Sales and customer relationships</h3><p>Field prospecting, customer advice and follow-up in both B2B and B2C.</p>
+            <p>In practice · <a href="#brasserie-des-lys">Brasserie des Lys</a></p>
+            <ul class="portfolio-tags" aria-label="Tools"><li>CRM</li><li>Excel</li></ul>
+          </article>
+          <article class="rf-panel"><h3><svg class="portfolio-skill-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l11 5V5L7 10H3z M7 14l2 6 M21 9v6"/></svg> Marketing and communications</h3><p>I prepare sales materials, photos and videos. I study digital marketing, e-business and entrepreneurship at the IUT de Roubaix.</p>
+            <p>In practice · <a href="#florimond-desprez">Florimond Desprez</a></p>
+            <ul class="portfolio-tags" aria-label="Tools"><li>Canva</li><li>Excel</li></ul>
+          </article>
+          <article class="rf-panel"><h3><svg class="portfolio-skill-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg> Software development</h3><p>Swift is the language I use most. I also work with C++ and QML on La Boussole and have a foundation in C, Java, HTML, CSS and PHP.</p>
+            <p>In practice · <a href="/la-boussole/en/">La Boussole</a></p>
+            <ul class="portfolio-tags" aria-label="Tools"><li>Swift</li><li>C++</li><li>QML</li></ul>
+          </article>
+          <article class="rf-panel"><h3><svg class="portfolio-skill-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg> 3D modelling</h3><p>I use visual references to model in Blender and export my work in GLB format so it can be explored on the web.</p>
+            <p>In practice · <a href="/en/studio-3d/">3D studio</a></p>
+            <ul class="portfolio-tags" aria-label="Tools"><li>Blender</li><li>GLB</li></ul>
+          </article>
         </div>
       </div>
     </section>
     <section class="rf-shell rf-section" id="parcours" aria-labelledby="titre-parcours">
       <div class="rf-section__head"><h2 id="titre-parcours">Work experience</h2></div>
       <div class="rf-timeline signature-career" data-reveal>
-        <article class="rf-job"><time datetime="2026-09">Since September 2026</time><div><h3>Sales and Marketing Assistant</h3><p class="rf-company">Florimond Desprez · Cappelle-en-Pévèle</p><details><summary>View responsibilities</summary><p>I support sales follow-up for fodder and sugar beet seed. I also prepare communications materials and work on a customer follow-up tool for the team.</p></details></div></article>
-        <article class="rf-job"><time datetime="2025-06">June 2025 to June 2026</time><div><h3>Field sales and communications</h3><p class="rf-company">Brasserie des Lys · Roubaix</p><details><summary>View responsibilities</summary><p>I prospected for business and retail customers and handled marketing and communications for the brewery.</p></details></div></article>
-        <article class="rf-job"><time datetime="2024-12">December 2024 to January 2025</time><div><h3>Sales internship</h3><p class="rf-company">Renault · Roubaix</p><details><summary>View responsibilities</summary><p>Welcomed and advised dealership customers, supported prospecting and helped with vehicle handovers.</p></details></div></article>
+        <article class="rf-job" id="florimond-desprez">
+          <time datetime="2026-09">Since September 2026</time>
+          <div>
+            <!-- À COMPLÉTER / TODO: logo florimond-desprez. -->
+            <span class="portfolio-company-logo" hidden aria-hidden="true"></span>
+            <h3>Sales and Marketing Assistant</h3><p class="rf-company">Florimond Desprez · Cappelle-en-Pévèle</p><details><summary>View responsibilities</summary><p>I support sales follow-up for fodder and sugar beet seed. I also prepare communications materials and work on a customer follow-up tool for the team.</p></details>
+            <div class="portfolio-results" hidden>
+              <h4>Results</h4>
+            <!-- À COMPLÉTER / TODO: résultats chiffrés. -->
+            <ul>
+              <li>[X customers supported]</li>
+              <li>[X sales materials prepared]</li>
+            </ul>
+            </div>
+          </div>
+        </article>
+        <article class="rf-job" id="brasserie-des-lys">
+          <time datetime="2025-06">June 2025 to June 2026</time>
+          <div>
+            <!-- À COMPLÉTER / TODO: logo brasserie-des-lys. -->
+            <span class="portfolio-company-logo" hidden aria-hidden="true"></span>
+            <h3>Field sales and communications</h3><p class="rf-company">Brasserie des Lys · Roubaix</p><details><summary>View responsibilities</summary><p>I prospected for business and retail customers and handled marketing and communications for the brewery.</p></details>
+            <div class="portfolio-results" hidden>
+              <h4>Results</h4>
+            <!-- À COMPLÉTER / TODO: résultats chiffrés. -->
+            <ul>
+              <li>[X prospects contacted]</li>
+              <li>[X sales initiatives carried out]</li>
+            </ul>
+            </div>
+          </div>
+        </article>
+        <article class="rf-job" id="renault">
+          <time datetime="2024-12">December 2024 to January 2025</time>
+          <div>
+            <!-- À COMPLÉTER / TODO: logo renault. -->
+            <span class="portfolio-company-logo" hidden aria-hidden="true"></span>
+            <h3>Sales internship</h3><p class="rf-company">Renault · Roubaix</p><details><summary>View responsibilities</summary><p>Welcomed and advised dealership customers, supported prospecting and helped with vehicle handovers.</p></details>
+            <div class="portfolio-results" hidden>
+              <h4>Results</h4>
+            <!-- À COMPLÉTER / TODO: résultats chiffrés. -->
+            <ul>
+              <li>[X customers welcomed]</li>
+              <li>[X vehicle handovers supported]</li>
+            </ul>
+            </div>
+          </div>
+        </article>
       </div>
       <div class="portfolio-formation">
         <h3>Education</h3>
+        <p>BUT in Sales and Marketing, Year 2 · 2026–2027</p>
         <p>University Bachelor of Technology in Sales and Marketing, with a focus on digital marketing, e-business and entrepreneurship. IUT de Roubaix, University of Lille.</p>
       </div>
       <div class="rf-actions"><a class="rf-btn rf-btn--outline" href="/cv/en/">View my CV</a><a class="rf-link" href="/cv/" lang="fr" hreflang="fr">CV en français</a></div>
+    </section>
+    <section class="rf-shell rf-section" id="recommandations" hidden aria-labelledby="titre-recommandations">
+      <div class="rf-section__head"><h2 id="titre-recommandations">Recommendations</h2></div>
+      <!-- À COMPLÉTER / TODO: remplacer le texte. Dupliquer la figure pour ajouter jusqu’à trois témoignages. -->
+      <figure class="rf-panel portfolio-testimonial">
+        <blockquote><p>[Testimonial to add]</p></blockquote>
+        <figcaption>[Name, role and organisation]</figcaption>
+      </figure>
     </section>
     <section class="rf-section rf-section--tint" aria-labelledby="titre-engagement">
       <div class="rf-shell rf-about">
@@ -225,11 +283,28 @@
     <section class="rf-shell rf-section" id="contact" aria-labelledby="titre-contact">
       <div class="rf-contact">
         <h2 id="titre-contact">Get in touch</h2>
-        <p>If you have a question about La Boussole or Jarvis, or a professional opportunity around Lille, you can email me directly.</p>
-        <div class="rf-actions"><a class="rf-btn" href="mailto:r.flipob@gmail.com">r.flipob@gmail.com</a></div>
+        <p>Have a question about my projects or a professional opportunity in the Lille area? Feel free to get in touch.</p>
+        <!-- À COMPLÉTER / TODO: remplacer WEB3FORMS_ACCESS_KEY puis retirer hidden sur le formulaire et disabled sur le fieldset. -->
+        <form class="portfolio-contact-form" hidden action="https://api.web3forms.com/submit" method="post">
+          <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+          <input type="hidden" name="subject" value="Message from the portfolio">
+          <fieldset disabled>
+            <legend>Your message</legend>
+            <p><label for="contact-name">Name</label><br>
+              <input id="contact-name" name="name" autocomplete="name" maxlength="120" required></p>
+            <p><label for="contact-email">Email address</label><br>
+              <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></p>
+            <p><label for="contact-message">Message</label><br>
+              <textarea id="contact-message" name="message" rows="5" maxlength="5000" required></textarea></p>
+            <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+            <p>The form sends your message through Web3Forms.</p>
+            <button class="rf-btn" type="submit">Send</button>
+          </fieldset>
+        </form>
+        <div class="rf-actions"><a class="rf-link" href="mailto:r.flipob@gmail.com">Email me</a></div>
         <div class="rf-contact__links" id="profils-publics">
-          <a itemprop="sameAs" href="https://www.linkedin.com/in/raphaelflipo" rel="me">My LinkedIn profile</a>
-          <a itemprop="sameAs" href="https://github.com/raphaelflipo" rel="me">My GitHub repositories</a>
+          <a href="https://www.linkedin.com/in/raphaelflipo" rel="me">My LinkedIn profile</a>
+          <a href="https://github.com/raphaelflipo" rel="me">My GitHub repositories</a>
         </div>
       </div>
     </section>

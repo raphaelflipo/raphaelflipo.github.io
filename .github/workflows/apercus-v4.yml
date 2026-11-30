@@ -25,7 +25,7 @@ jobs:
           python3 -m http.server 8794 --bind 127.0.0.1 &
           git clone https://github.com/raphaelflipo/la-boussole.git /tmp/boussole-v41
           git -C /tmp/boussole-v41 checkout --detach 23d2b6a38382c4ac489ea1acfb496e893ec9a685
-          git -C /tmp/boussole-v41 worktree add --detach /tmp/boussole-v4 23d2b6a38382c4ac489ea1acfb496e893ec9a685
+          git -C /tmp/boussole-v41 worktree add --detach /tmp/boussole-v4 7f0ee327bddba757d2d508f49d8a5cb78f6502f2
           python3 -m http.server 8795 --bind 127.0.0.1 --directory /tmp/boussole-v4 &
           python3 -m http.server 8796 --bind 127.0.0.1 --directory /tmp/boussole-v41 &
           python3 scripts/generer-index-recherche.py
