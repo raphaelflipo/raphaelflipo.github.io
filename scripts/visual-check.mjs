@@ -153,10 +153,31 @@ async function checkCars(page, width) {
   page.on('response', onResponse);
   page.on('request', onRequest);
   try {
-    await page.goto(origin + '/#projets');
+    for (const [home, studio, label] of [
+      ['/en/', '/en/studio-3d/', 'Visit the 3D studio'],
+      ['/', '/studio-3d/', 'Visiter le studio 3D'],
+    ]) {
+      const response = await page.goto(origin + home + '#projets');
+      assert.equal(response.status(), 200, home);
+      const collection = page.locator('#collection-mercedes');
+      const card = collection.locator('article.portfolio-card');
+      assert.equal(await card.count(), 1, home + ' doit présenter une seule carte Mercedes');
+      assert(await card.isVisible(), home + ' doit afficher la carte Mercedes');
+      const studioLink = card.getByRole('link', { name: label, exact: true });
+      assert.equal(await studioLink.getAttribute('href'), studio);
+      assert.equal(await collection.getByRole('link').count(), 1);
+      const directModelPaths = [13, 14, 15, 16].map(version =>
+        (home === '/' ? '' : '/en') + '/mercedes-w' + version + '/');
+      assert.equal(await page.locator('main a[href]').evaluateAll((links, paths) =>
+        links.filter(link => paths.includes(new URL(link.href).pathname)).length, directModelPaths), 0,
+        home + ' doit regrouper les liens des monoplaces dans le Studio 3D');
+      await studioLink.click();
+      await page.waitForURL(origin + studio);
+      assert(await page.locator('#studio-title').isVisible());
+    }
+
     const generations = ['w16', 'w15', 'w14', 'w13'];
-    assert.deepEqual(await page.locator('#collection-mercedes .mercedes-year time').allTextContents(), ['2022', '2023', '2024', '2025']);
-    await page.locator('#collection-mercedes a[href="/mercedes-w16/"]').click();
+    await page.locator('a[href="/mercedes-w16/"]').filter({ visible: true }).last().click();
     for (const [i, car] of generations.entries()) {
       const route = '/mercedes-' + car + '/';
       assert.equal(new URL(page.url()).pathname, route);
