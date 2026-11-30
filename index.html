@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="mFzw4RqTj2H0J_VtvcZ8isK3kCbDOhbrv5NUl8gkNBg">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action https://api.web3forms.com; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action https://api.web3forms.com/submit; frame-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#163c2a">
-  <title>Raphaël Flipo | Commercial et développeur à Lille</title>
-  <meta name="description" content="Portfolio de Raphaël Flipo, commercial et développeur à Lille. Découvrez La Boussole, Jarvis, le comparateur 3D des Mercedes W13 à W16 et mon CV.">
+  <title>Raphaël Flipo | Assistant commercial et marketing à Lille</title>
+  <meta name="description" content="Assistant commercial et marketing chez Florimond Desprez, en alternance à l’IUT de Roubaix. Découvrez mes projets et mon CV.">
   <meta name="author" content="Raphaël Flipo">
   <link rel="canonical" href="https://raphaelflipo.github.io/">
   <link rel="alternate" hreflang="fr" href="https://raphaelflipo.github.io/">
@@ -26,7 +26,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:site_name" content="Raphaël Flipo">
-  <meta property="og:title" content="Raphaël Flipo | Commercial et développeur à Lille">
+  <meta property="og:title" content="Raphaël Flipo | Assistant commercial et marketing à Lille">
   <meta property="og:description" content="Commerce, développement et modélisation 3D à Lille. Découvrez La Boussole, Jarvis et mes modèles de Formule 1.">
   <meta property="og:url" content="https://raphaelflipo.github.io/">
   <meta property="og:image" content="https://raphaelflipo.github.io/img/og.jpg">
@@ -38,6 +38,42 @@
   <link rel="stylesheet" href="/assets/portfolio-v4.css?v=4.1">
   <link rel="stylesheet" href="/assets/signature.css?v=6">
   <script type="module" src="/assets/signature.js?v=6"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://raphaelflipo.github.io/",
+    "inLanguage": "fr",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://raphaelflipo.github.io/#raphael-flipo",
+      "name": "Raphaël Flipo",
+      "url": "https://raphaelflipo.github.io/",
+      "jobTitle": "Assistant commercial et marketing",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lille",
+        "addressCountry": "FR"
+      },
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "IUT de Roubaix",
+        "parentOrganization": {
+          "@type": "CollegeOrUniversity",
+          "name": "Université de Lille"
+        }
+      },
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Florimond Desprez"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/raphaelflipo",
+        "https://github.com/raphaelflipo"
+      ]
+    }
+  }
+  </script>
 </head>
 <body class="portfolio signature-home rf-refresh">
   <a class="rf-skip" href="#contenu">Aller au contenu</a>
@@ -61,17 +97,14 @@
       </div>
     </div>
   </header>
-  <main id="contenu" tabindex="-1" itemscope itemtype="https://schema.org/ProfilePage">
-    <section class="rf-shell rf-hero" aria-labelledby="titre" itemprop="mainEntity" itemscope itemtype="https://schema.org/Person" itemref="profils-publics">
-      <link itemprop="url" href="https://raphaelflipo.github.io/">
+  <main id="contenu" tabindex="-1">
+    <section class="rf-shell rf-hero" aria-labelledby="titre">
       <div class="rf-hero__copy">
-        <meta itemprop="name" content="Raphaël Flipo">
         <p class="rf-launch-label">PORTFOLIO PROFESSIONNEL</p>
         <h1 id="titre">Raphaël Flipo<span>.</span></h1>
-        <meta itemprop="jobTitle" content="Assistant commercial et marketing">
         <!-- À COMPLÉTER / UPDATE: objectif professionnel -->
         <p class="portfolio-hero__role">Commerce et marketing digital à Lille</p>
-        <p class="rf-lead" itemprop="description">Je suis assistant commercial et marketing chez Florimond Desprez, en alternance avec l’Université de Lille. Sur mon temps libre, je développe des applications et je recrée des monoplaces de Formule 1 dans Blender.</p>
+        <p class="rf-lead">Je suis assistant commercial et marketing chez Florimond Desprez, en alternance avec l’Université de Lille. Sur mon temps libre, je développe des applications et je recrée des monoplaces de Formule 1 dans Blender.</p>
         <div class="rf-actions">
           <a class="rf-btn" href="/cv/">Lire mon CV</a>
           <a class="rf-btn rf-btn--outline" href="#projets">Voir mes projets</a>
@@ -270,8 +303,8 @@
         </form>
         <div class="rf-actions"><a class="rf-link" href="mailto:r.flipob@gmail.com">M’écrire par e-mail</a></div>
         <div class="rf-contact__links" id="profils-publics">
-          <a itemprop="sameAs" href="https://www.linkedin.com/in/raphaelflipo" rel="me">Mon profil LinkedIn</a>
-          <a itemprop="sameAs" href="https://github.com/raphaelflipo" rel="me">Mes dépôts GitHub</a>
+          <a href="https://www.linkedin.com/in/raphaelflipo" rel="me">Mon profil LinkedIn</a>
+          <a href="https://github.com/raphaelflipo" rel="me">Mes dépôts GitHub</a>
         </div>
       </div>
     </section>

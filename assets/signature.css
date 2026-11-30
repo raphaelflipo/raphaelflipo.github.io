@@ -446,3 +446,9 @@
   }
   .rf-refresh .rf-btn:hover { transform: none; }
 }
+
+/* A shared heading for the bilingual recovery page. */
+:root:not([lang="en"]) .rf-recovery .portfolio-recovery-en,
+:root[lang="en"] .rf-recovery .portfolio-recovery-fr {
+  display: none;
+}

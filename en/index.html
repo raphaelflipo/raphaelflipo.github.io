@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action https://api.web3forms.com; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action https://api.web3forms.com/submit; frame-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#163c2a">
-  <title>Raphaël Flipo | Sales and software development in Lille</title>
-  <meta name="description" content="Portfolio of Raphaël Flipo, who works in sales and develops software in Lille. Explore La Boussole, Jarvis, four Mercedes F1 models in 3D and my CV.">
+  <title>Raphaël Flipo | Sales and Marketing Assistant in Lille</title>
+  <meta name="description" content="Sales and Marketing Assistant at Florimond Desprez and a student at IUT de Roubaix. Explore my projects and CV.">
   <meta name="author" content="Raphaël Flipo">
   <link rel="canonical" href="https://raphaelflipo.github.io/en/">
   <link rel="alternate" hreflang="fr" href="https://raphaelflipo.github.io/">
@@ -25,7 +25,7 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:site_name" content="Raphaël Flipo">
-  <meta property="og:title" content="Raphaël Flipo | Sales and software development in Lille">
+  <meta property="og:title" content="Raphaël Flipo | Sales and Marketing Assistant in Lille">
   <meta property="og:description" content="Sales, software development and 3D modelling in Lille. Explore La Boussole, Jarvis and my Formula 1 models.">
   <meta property="og:url" content="https://raphaelflipo.github.io/en/">
   <meta property="og:image" content="https://raphaelflipo.github.io/img/og.jpg">
@@ -37,6 +37,42 @@
   <link rel="stylesheet" href="/assets/portfolio-v4.css?v=4.1">
   <link rel="stylesheet" href="/assets/signature.css?v=6">
   <script type="module" src="/assets/signature.js?v=6"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://raphaelflipo.github.io/en/",
+    "inLanguage": "en",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://raphaelflipo.github.io/#raphael-flipo",
+      "name": "Raphaël Flipo",
+      "url": "https://raphaelflipo.github.io/",
+      "jobTitle": "Sales and Marketing Assistant",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lille",
+        "addressCountry": "FR"
+      },
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "IUT de Roubaix",
+        "parentOrganization": {
+          "@type": "CollegeOrUniversity",
+          "name": "Université de Lille"
+        }
+      },
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Florimond Desprez"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/raphaelflipo",
+        "https://github.com/raphaelflipo"
+      ]
+    }
+  }
+  </script>
 </head>
 <body class="portfolio signature-home rf-refresh">
   <a class="rf-skip" href="#contenu">Skip to content</a>
@@ -60,17 +96,14 @@
       </div>
     </div>
   </header>
-  <main id="contenu" tabindex="-1" itemscope itemtype="https://schema.org/ProfilePage">
-    <section class="rf-shell rf-hero" aria-labelledby="titre" itemprop="mainEntity" itemscope itemtype="https://schema.org/Person" itemref="profils-publics">
-      <link itemprop="url" href="https://raphaelflipo.github.io/">
+  <main id="contenu" tabindex="-1">
+    <section class="rf-shell rf-hero" aria-labelledby="titre">
       <div class="rf-hero__copy">
-        <meta itemprop="name" content="Raphaël Flipo">
         <p class="rf-launch-label">PROFESSIONAL PORTFOLIO</p>
         <h1 id="titre">Raphaël Flipo<span>.</span></h1>
-        <meta itemprop="jobTitle" content="Sales and Marketing Assistant">
         <!-- À COMPLÉTER / UPDATE: objectif professionnel -->
         <p class="portfolio-hero__role">Sales and digital marketing in Lille</p>
-        <p class="rf-lead" itemprop="description">I’m a Sales and Marketing Assistant at Florimond Desprez alongside my studies at the University of Lille. In my own time, I develop applications and recreate Formula 1 cars in Blender.</p>
+        <p class="rf-lead">I’m a Sales and Marketing Assistant at Florimond Desprez alongside my studies at the University of Lille. In my own time, I develop applications and recreate Formula 1 cars in Blender.</p>
         <div class="rf-actions">
           <a class="rf-btn" href="/cv/en/">Read my CV</a>
           <a class="rf-btn rf-btn--outline" href="#projets">Explore my projects</a>
@@ -269,8 +302,8 @@
         </form>
         <div class="rf-actions"><a class="rf-link" href="mailto:r.flipob@gmail.com">Email me</a></div>
         <div class="rf-contact__links" id="profils-publics">
-          <a itemprop="sameAs" href="https://www.linkedin.com/in/raphaelflipo" rel="me">My LinkedIn profile</a>
-          <a itemprop="sameAs" href="https://github.com/raphaelflipo" rel="me">My GitHub repositories</a>
+          <a href="https://www.linkedin.com/in/raphaelflipo" rel="me">My LinkedIn profile</a>
+          <a href="https://github.com/raphaelflipo" rel="me">My GitHub repositories</a>
         </div>
       </div>
     </section>
