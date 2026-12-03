@@ -2,7 +2,7 @@ const share = document.querySelector('[data-copy-page]');
 const announcer = document.getElementById('partage-etat');
 const english = document.documentElement.lang === 'en';
 
-if (navigator.clipboard?.writeText) {
+if (share && announcer && navigator.clipboard?.writeText) {
   share.addEventListener('click', async event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -13,6 +13,6 @@ if (navigator.clipboard?.writeText) {
       announcer.textContent = share.href;
     }
   });
-} else {
+} else if (share) {
   share.textContent = english ? 'Open the portfolio' : 'Ouvrir le portfolio';
 }
