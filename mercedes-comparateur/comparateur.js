@@ -1,13 +1,15 @@
 import { monoplaces } from '/assets/donnees-mercedes.js?v=2';
 import { annotations } from '/assets/annotations-mercedes.js?v=2';
 import { comparisonParams, restoreSettings } from './configuration.js';
+import { createCameraButtons, createFullscreen } from '/assets/commandes-3d.js';
+import { preferLightweightModel } from '/assets/charger-modele-3d.js?v=3';
 
 const english = document.documentElement.lang === 'en';
 const englishAnnotations = english ? await import('/assets/annotations-mercedes-en.js').catch(() => null) : null;
 const copyFor = (fr, en) => english ? en : fr;
 const helpText = copyFor(
-  'Glisse pour pivoter, pince pour zoomer. Au clavier, utilise les flèches et les touches + ou − dans la vue 3D.',
-  'Drag to rotate and pinch to zoom. With the 3D view focused, use the arrow keys and + or −.'
+  'Les commandes de caméra permettent de pivoter et de zoomer. Au clavier, utilise les flèches et les touches + ou − dans la vue 3D.',
+  'Use the camera controls to rotate and zoom. With the 3D view focused, use the arrow keys and + or −.'
 );
 
 const byId = id => document.getElementById('cmp-' + id);
@@ -46,6 +48,7 @@ if (ids[0] === ids[1]) {
   ids[side] = ids[side] === 'w16' ? 'w15' : 'w16';
 }
 let loadedIds = [];
+let loadedLight;
 let renderer;
 let loadAttempt = 0;
 let pendingFrame = null;
@@ -61,6 +64,18 @@ const travel = () => reducedMotion.matches || byId('quality').value === 'eco' ? 
 const format = new Intl.NumberFormat(copyFor('fr-FR', 'en-GB'));
 const formatPercent = new Intl.NumberFormat(copyFor('fr-FR', 'en-GB'), { style: 'percent' });
 const displayedMode = () => modeInputs.find(input => input.checked)?.value ?? 'split';
+const quality = byId('quality');
+function useLightGeometry() {
+  const inspection = displayedMode() === 'depth' || byId('family').value !== 'all' ||
+    byId('isolate').checked || byId('section').checked;
+  return !inspection && (quality.value === 'eco' || (quality.value === 'auto' && preferLightweightModel()));
+}
+
+function refreshGeometry() {
+  if (!ready || busy || loadedLight === useLightGeometry()) return false;
+  showPair();
+  return true;
+}
 
 function permalink(target = location.href) {
   const url = new URL(target, location.href);
@@ -78,10 +93,10 @@ function renderLayout() {
 }
 
 function requestDraw() {
-  if (pendingFrame !== null || !ready || !stageVisible || document.hidden) return;
+  if (pendingFrame !== null || !ready || busy || !stageVisible || document.hidden) return;
   pendingFrame = requestAnimationFrame(time => {
     pendingFrame = null;
-    if (!ready || !stageVisible || document.hidden) return;
+    if (!ready || busy || !stageVisible || document.hidden) return;
     try {
       const pixels = renderer.render(time);
       if (!pixels) return;
@@ -156,49 +171,54 @@ function updateNotes() {
 
 function setBusy(amount) {
   busy = amount;
-  for (const element of [...picks, swap, loading]) element.disabled = busy;
+  for (const element of [...picks, swap, loading]) element.setAttribute('aria-disabled', String(busy));
   exportButton.disabled = busy || exporting || !ready;
-  panel.setAttribute('aria-busy', String(busy));
+  stage.setAttribute('aria-busy', String(busy));
 }
 
 function fail(message) {
+  const returnFocus = panel.contains(document.activeElement);
   loadAttempt++;
   if (ready) retainedCamera = renderer?.cameraState() ?? retainedCamera;
   renderer?.dispose();
   renderer = null;
   ready = false;
-  if (panel.classList.contains('cmp-expanded')) enlarged(false);
-  if (document.fullscreenElement === panel) document.exitFullscreen().catch(() => {});
+  if (fullscreen.expanded()) fullscreen.close({ focus: false });
   controls.hidden = true;
   fullScreen.hidden = true;
   ruler.hidden = true;
   canvas.hidden = true;
   delete canvas.dataset.rendered;
+  delete stage.dataset.modelQuality;
   stage.dataset.mode = 'split';
   stage.querySelector('.cmp-posters').hidden = false;
   loading.hidden = false;
   loading.textContent = copyFor('Réessayer la 3D', 'Retry 3D view');
   status.textContent = message;
   setBusy(false);
+  if (returnFocus) loading.focus({ preventScroll: true });
 }
 
 async function showPair(giveFocus = false) {
   if (busy) return;
   const attempt = ++loadAttempt;
+  const light = useLightGeometry();
   setBusy(true);
   status.textContent = copyFor('Chargement des deux monoplaces…', 'Loading both cars…');
   try {
     if (!renderer) {
-      const { Comparateur } = await import('./moteur.js?v=4');
+      const { Comparateur } = await import('./moteur.js?v=5');
       if (attempt !== loadAttempt) return;
       renderer = new Comparateur(canvas);
       if (part.value !== 'none') renderer.choosePart(part.value);
       else renderer.chooseView(view || 'studio');
       renderer.restoreCamera(retainedCamera);
     }
-    await renderer.load(ids);
+    await renderer.load(ids, light);
     if (attempt !== loadAttempt) return;
     loadedIds = [...ids];
+    loadedLight = light;
+    stage.dataset.modelQuality = light ? 'light' : 'hd';
     stage.querySelector('.cmp-posters').hidden = true;
     loading.hidden = true;
     controls.hidden = false;
@@ -209,11 +229,13 @@ async function showPair(giveFocus = false) {
     updateMode(displayedMode());
     const [left, right] = ids.map(id => monoplaces[id].name);
     status.textContent = copyFor(
-      `${left} et ${right} · projection orthographique en mètres.`,
-      `${left} and ${right} · orthographic projection in metres.`
+      `${left} et ${right} · projection orthographique en mètres · ${light ? 'modèles légers' : 'modèles HD'}.`,
+      `${left} and ${right} · orthographic projection in metres · ${light ? 'lighter models' : 'HD models'}.`
     );
     requestDraw();
-    if (giveFocus) canvas.focus({ preventScroll: true });
+    if (giveFocus && (document.activeElement === loading || document.activeElement === document.body)) {
+      canvas.focus({ preventScroll: true });
+    }
   } catch {
     if (attempt !== loadAttempt) return;
     if (loadedIds.length) {
@@ -225,7 +247,10 @@ async function showPair(giveFocus = false) {
       'The 3D view is unavailable. Try again or open the cars’ render galleries.'
     ));
   } finally {
-    if (attempt === loadAttempt) setBusy(false);
+    if (attempt === loadAttempt) {
+      setBusy(false);
+      if (!refreshGeometry()) requestDraw();
+    }
   }
 }
 
@@ -306,20 +331,26 @@ function updateSection() {
 async function updateFamily(){
   if(!renderer)return;
   const family=byId('family').value;
+  if(loadedLight && family!=='all')return;
+  const activeRenderer=renderer;
   try{
-    const counts=await renderer.selectFamily(family==='all'?'':family);
+    const counts=await activeRenderer.selectFamily(family==='all'?'':family);
+    if(renderer!==activeRenderer || byId('family').value!==family)return;
     if(counts)stage.dataset.familyCounts=counts.join(',');
-    if(byId('family').value===family)stage.dataset.family=family;
+    else delete stage.dataset.familyCounts;
+    stage.dataset.family=family;
     requestDraw();
   }catch{
+    if(renderer!==activeRenderer || byId('family').value!==family)return;
     byId('family').value='all';
-    await renderer?.selectFamily('');
+    await activeRenderer.selectFamily('');
     status.textContent=copyFor('Isolation indisponible. Les voitures complètes restent visibles.', 'Isolation unavailable. The complete cars remain visible.');
     requestDraw();
   }
 }
 byId('family').addEventListener('change',()=>{
-  byId('isolate').checked=false;updateIsolation();updateFamily();
+  byId('isolate').checked=false;updateIsolation();
+  if(!refreshGeometry())updateFamily();
 });
 
 function updateIsolation() {
@@ -417,17 +448,25 @@ loading.hidden = false;
 share.disabled = false;
 loading.addEventListener('click', () => showPair(true));
 picks.forEach((select, index) => select.addEventListener('change', () => {
+  if (busy) {
+    select.value = ids[index];
+    return;
+  }
   ids[index] = select.value;
   updatePicks();
   if (ready) showPair();
 }));
 swap.addEventListener('click', () => {
+  if (busy) return;
   ids.reverse();
   updatePicks();
   if (ready) showPair();
 });
 
-for (const input of modeInputs) input.addEventListener('change', () => updateMode(input.value));
+for (const input of modeInputs) input.addEventListener('change', () => {
+  updateMode(input.value);
+  refreshGeometry();
+});
 sync.addEventListener('change', () => {
   if (!renderer) return;
   isSynced = sync.checked;
@@ -443,7 +482,10 @@ listenSelect('light', value => {
   renderer.light = value;
   stage.dataset.light = value;
 });
-listenSelect('quality', value => { renderer.quality = value; });
+listenSelect('quality', value => {
+  renderer.quality = value;
+  refreshGeometry();
+});
 listenSelect('material', updateMaterial);
 listenSelect('composite', updateComposite);
 neutral.addEventListener('click', () => {
@@ -464,6 +506,7 @@ byId('sensitivity').addEventListener('input', () => {
 for (const name of ['section', 'section-x']) {
   byId(name).addEventListener('input', () => {
     updateSection();
+    refreshGeometry();
     requestDraw();
   });
 }
@@ -474,6 +517,7 @@ byId('isolate').addEventListener('change', () => {
     part.dispatchEvent(new Event('change'));
   }
   updateIsolation();
+  refreshGeometry();
   requestDraw();
 });
 part.addEventListener('change', () => {
@@ -483,6 +527,7 @@ part.addEventListener('change', () => {
   else retainedCamera = { orbits: [null, null], active: 0 };
   displayView(part.value === 'none' ? 'studio' : '');
   updateNotes();
+  refreshGeometry();
   requestDraw();
 });
 for (const button of views) button.addEventListener('click', () => {
@@ -493,6 +538,7 @@ for (const button of views) button.addEventListener('click', () => {
   renderer.chooseView(button.dataset.view, travel());
   displayView(button.dataset.view);
   updateNotes();
+  refreshGeometry();
   requestDraw();
 });
 
@@ -504,6 +550,8 @@ function bouger(slot, azimuth, elevation, zoom) {
 }
 byId('in').addEventListener('click', () => bouger(renderer?.active ?? 0, 0, 0, 1.18));
 byId('out').addEventListener('click', () => bouger(renderer?.active ?? 0, 0, 0, 1 / 1.18));
+controls.querySelector('.cmp-orientation').after(createCameraButtons(english,
+  (yaw, pitch, zoom) => bouger(renderer?.active ?? 0, yaw, pitch, zoom), { zoom: false }));
 
 function activePanel(event) {
   if (renderer.mode !== 'split') return 0;
@@ -517,75 +565,39 @@ let dragPanel = 0;
 canvas.addEventListener('pointerdown', event => {
   if (!ready || (event.pointerType === 'mouse' && event.button !== 0)) return;
   if (!contacts.size) dragPanel = activePanel(event);
-  canvas.focus({ preventScroll: true });
+  if (event.pointerType !== 'touch') canvas.focus({ preventScroll: true });
   canvas.setPointerCapture(event.pointerId);
   contacts.set(event.pointerId, [event.clientX, event.clientY]);
 });
-const distance = ([a, b]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 canvas.addEventListener('pointermove', event => {
   const old = contacts.get(event.pointerId);
   if (!old) return;
-  const d0 = contacts.size === 2 ? distance([...contacts.values()]) : 0;
   const pt = [event.clientX, event.clientY];
   contacts.set(event.pointerId, pt);
-  if (contacts.size === 1) {
-    bouger(dragPanel, (old[0] - pt[0]) * .009, (pt[1] - old[1]) * .008, 1);
-  } else if (contacts.size === 2 && d0 > 2) {
-    bouger(dragPanel, 0, 0, distance([...contacts.values()]) / d0);
+  if (contacts.size !== 1) return;
+  const dx = old[0] - pt[0], dy = pt[1] - old[1];
+  if (event.pointerType !== 'touch' || Math.abs(dx) > Math.abs(dy)) {
+    bouger(dragPanel, dx * .009, event.pointerType === 'touch' ? 0 : dy * .008, 1);
   }
 });
 for (const event of ['lostpointercapture', 'pointerup', 'pointercancel']) {
   canvas.addEventListener(event, e => contacts.delete(e.pointerId));
 }
-canvas.addEventListener('wheel', event => {
-  if (!ready || (document.activeElement !== canvas && !event.ctrlKey)) return;
-  event.preventDefault();
-  const pixels = event.deltaY * (event.deltaMode ? 16 : 1);
-  bouger(activePanel(event), 0, 0, Math.exp(Math.max(-100, Math.min(100, -pixels)) * .003));
-}, { passive: false });
-
 const keyboard = {
   ArrowLeft: [-.13, 0, 1], ArrowRight: [.13, 0, 1],
   ArrowUp: [0, .12, 1], ArrowDown: [0, -.12, 1],
   '+': [0, 0, 1.16], '=': [0, 0, 1.16], '-': [0, 0, 1 / 1.16]
 };
 canvas.addEventListener('keydown', event => {
-  if (!renderer || !Object.hasOwn(keyboard, event.key)) return;
+  if (!renderer || event.ctrlKey || event.metaKey || event.altKey || !Object.hasOwn(keyboard, event.key)) return;
   event.preventDefault();
   bouger(renderer.active, ...keyboard[event.key]);
 });
 
-const siblings = [...document.querySelectorAll('.rf-header, .cmp-intro, .cmp-technical, .rf-footer')];
-function updateFull() {
-  const open = document.fullscreenElement === panel || panel.classList.contains('cmp-expanded');
-  fullScreen.setAttribute('aria-pressed', String(open));
-  requestDraw();
-  fullScreen.textContent = open ? copyFor('Quitter le plein écran', 'Exit full screen') : copyFor('Plein écran', 'Full screen');
-}
-function enlarged(value) {
-  panel.classList.toggle('cmp-expanded', value);
-  if (value) {
-    panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-modal', 'true');
-  } else {
-    panel.removeAttribute('role');
-    panel.removeAttribute('aria-modal');
-  }
-  for (const item of siblings) item.inert = value;
-  updateFull();
-}
-fullScreen.addEventListener('click', async () => {
-  if (document.fullscreenElement === panel) await document.exitFullscreen();
-  else if (panel.classList.contains('cmp-expanded')) enlarged(false);
-  else if (document.fullscreenEnabled && panel.requestFullscreen) {
-    try { await panel.requestFullscreen(); } catch { enlarged(true); }
-  } else enlarged(true);
-});
-document.addEventListener('fullscreenchange', updateFull);
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || !panel.classList.contains('cmp-expanded')) return;
-  enlarged(false);
-  fullScreen.focus();
+const fullscreen = createFullscreen(panel, fullScreen, {
+  className: 'cmp-expanded', label: copyFor('Comparateur 3D', '3D comparator'),
+  enter: copyFor('Plein écran', 'Full screen'), exit: copyFor('Quitter le plein écran', 'Exit full screen'),
+  update: requestDraw
 });
 
 new ResizeObserver(renderLayout).observe(stage);

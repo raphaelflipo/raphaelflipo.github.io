@@ -1,4 +1,4 @@
-import '/assets/visionneuse-monoplace.js?v=3';
+import '/assets/visionneuse-monoplace.js?v=4';
 
 const panel = document.querySelector('#car-viewer');
 const picker = panel.querySelector('#car-driver');

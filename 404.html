@@ -15,10 +15,11 @@
   <script src="/assets/menu.js" defer></script>
 </head>
 <body>
-  <main class="rf-shell rf-detail" data-recovery-fr>
+  <main class="rf-shell rf-detail">
+  <section lang="fr" data-recovery-fr aria-labelledby="titre-erreur-fr">
     <div class="rf-detail__intro">
       <p class="rf-eyebrow">Erreur 404</p>
-      <h1>Cette page est introuvable.</h1>
+      <h1 id="titre-erreur-fr">Cette page est introuvable.</h1>
       <p class="rf-lead">Retrouvez mes projets depuis l’accueil ou consultez directement mon CV.</p>
       <div class="rf-actions">
         <a class="rf-btn" href="/">Retour à l’accueil</a>
@@ -27,11 +28,11 @@
       </div>
     </div>
     <footer class="rf-footer"><div class="rf-footer__inner"><a href="/confidentialite/">Mentions légales et confidentialité</a><a href="/en/" lang="en" hreflang="en" data-language="en">English portfolio</a></div></footer>
-  </main>
-  <main class="rf-shell rf-detail" lang="en" data-recovery-en hidden>
+  </section>
+  <section lang="en" data-recovery-en aria-labelledby="titre-erreur-en" hidden>
     <div class="rf-detail__intro">
       <p class="rf-eyebrow">Error 404</p>
-      <h1>This page could not be found.</h1>
+      <h1 id="titre-erreur-en">This page could not be found.</h1>
       <p class="rf-lead">Explore my projects from the home page or go straight to my CV.</p>
       <div class="rf-actions">
         <a class="rf-btn" href="/en/">Back to home</a>
@@ -40,6 +41,7 @@
       </div>
     </div>
     <footer class="rf-footer"><div class="rf-footer__inner"><a href="/en/confidentialite/">Legal notice and privacy</a><a href="/" lang="fr" hreflang="fr" data-language="fr">Portfolio en français</a></div></footer>
+  </section>
   </main>
 </body>
 </html>

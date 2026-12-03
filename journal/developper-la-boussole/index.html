@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/assets/refonte.css">
   <link rel="stylesheet" href="/assets/projets.css">
   <script src="/assets/theme.js"></script>
-  <script src="/assets/menu.js" defer></script>
+  <script src="/assets/menu.js?v=7" defer></script>
   <script src="/assets/partage-page.js" defer></script>
 <link rel="stylesheet" href="/assets/articles.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Développer La Boussole autour d’une place réservée", "description": "Pour un organisateur, le compteur de places doit raconter la même histoire que la réservation du foyer.", "inLanguage": "fr", "url": "https://raphaelflipo.github.io/journal/developper-la-boussole/", "image": "https://raphaelflipo.github.io/img/etudes/la-boussole.webp", "author": {"@type": "Person", "name": "Raphaël Flipo", "url": "https://raphaelflipo.github.io/"}}</script>
@@ -31,13 +31,35 @@
 </head>
 <body class="rf-catalogue">
   <a class="rf-skip" href="#contenu">Aller au contenu</a>
-  <header class="rf-header">
+  <header class="rf-header" data-portfolio-nav>
     <div class="rf-shell rf-header__inner">
       <a class="rf-brand" href="/">Raphaël <span>Flipo.</span></a>
-      <nav class="rf-nav rf-nav--desktop" aria-label="Navigation principale"><a href="/projets/">Projets</a><a href="/studio-3d/">Studio 3D</a><a href="/cv/">CV</a></nav>
+      <nav class="rf-nav rf-nav--desktop" aria-label="Navigation principale">
+        <a href="/projets/">Projets</a>
+        <a href="/studio-3d/">Studio 3D</a>
+        <a href="/#parcours">Parcours</a>
+        <a href="/cv/">CV</a>
+        <a href="/#contact">Contact</a>
+        <a class="rf-search-link" href="/projets/#projet-recherche" data-search-link>Rechercher</a>
+      </nav>
       <div class="rf-nav-tools">
         <a class="rf-lang" href="/en/journal/developper-la-boussole/" lang="en" hreflang="en" aria-label="English">EN</a>
-        <details class="rf-menu"><summary>Menu</summary><nav aria-label="Navigation mobile"><a href="/projets/">Projets</a><a href="/studio-3d/">Studio 3D</a><a href="/cv/">CV</a></nav></details>
+        <button class="rf-theme-button" id="theme-toggle" type="button" aria-label="Thème sombre" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+          </svg>
+        </button>
+        <details class="rf-menu">
+          <summary>Menu</summary>
+          <nav aria-label="Navigation mobile">
+            <a href="/projets/">Projets</a>
+            <a href="/studio-3d/">Studio 3D</a>
+            <a href="/#parcours">Parcours</a>
+            <a href="/cv/">CV</a>
+            <a href="/#contact">Contact</a>
+            <a class="rf-search-link" href="/projets/#projet-recherche" data-search-link>Rechercher</a>
+          </nav>
+        </details>
       </div>
     </div>
   </header>

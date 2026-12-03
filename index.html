@@ -20,7 +20,6 @@
   <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/refonte.css">
-  <link rel="stylesheet" href="/assets/accueil.css">
   <link rel="stylesheet" href="/assets/collection-mercedes.css">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="fr_FR">
@@ -34,97 +33,113 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Raphaël Flipo, commerce, marketing et projets numériques">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/assets/menu.js?v=5" defer></script>
-  <link rel="stylesheet" href="/assets/portfolio-v4.css?v=4.1">
+  <script src="/assets/menu.js?v=7" defer></script>
   <link rel="stylesheet" href="/assets/signature.css?v=5">
+  <link rel="stylesheet" href="/assets/accueil.css?v=6">
   <script type="module" src="/assets/signature.js?v=5"></script>
 </head>
-<body class="portfolio signature-home">
+<body class="portfolio home">
   <a class="rf-skip" href="#contenu">Aller au contenu</a>
-  <header class="rf-header">
+  <header class="rf-header" data-portfolio-nav>
     <div class="rf-shell rf-header__inner">
-      <a class="rf-brand" href="/" aria-label="Raphaël Flipo, accueil">Raphaël <span>Flipo.</span></a>
+      <a class="rf-brand" href="/">Raphaël <span>Flipo.</span></a>
       <nav class="rf-nav rf-nav--desktop" aria-label="Navigation principale">
-        <a href="#projets">Projets</a><a href="/studio-3d/">Studio 3D</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="/cv/">CV</a><a href="#contact">Contact</a>
+        <a href="/projets/">Projets</a>
+        <a href="/studio-3d/">Studio 3D</a>
+        <a href="/#parcours">Parcours</a>
+        <a href="/cv/">CV</a>
+        <a href="/#contact">Contact</a>
+        <a class="rf-search-link" href="/projets/#projet-recherche" data-search-link>Rechercher</a>
       </nav>
       <div class="rf-nav-tools">
-        <a class="rf-lang" href="/en/" lang="en" hreflang="en" aria-label="English" data-language="en">EN</a>
-        <button class="rf-theme-button" id="theme-toggle" type="button" aria-label="Changer de thème" hidden>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
+        <a class="rf-lang" href="/en/" lang="en" hreflang="en" aria-label="English">EN</a>
+        <button class="rf-theme-button" id="theme-toggle" type="button" aria-label="Thème sombre" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+          </svg>
         </button>
         <details class="rf-menu">
           <summary>Menu</summary>
           <nav aria-label="Navigation mobile">
-            <a href="#projets">Projets</a><a href="/studio-3d/">Studio 3D</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="/cv/">CV</a><a href="#contact">Contact</a>
+            <a href="/projets/">Projets</a>
+            <a href="/studio-3d/">Studio 3D</a>
+            <a href="/#parcours">Parcours</a>
+            <a href="/cv/">CV</a>
+            <a href="/#contact">Contact</a>
+            <a class="rf-search-link" href="/projets/#projet-recherche" data-search-link>Rechercher</a>
           </nav>
         </details>
       </div>
     </div>
   </header>
   <main id="contenu" tabindex="-1" itemscope itemtype="https://schema.org/ProfilePage">
-    <section class="rf-shell rf-hero" aria-labelledby="titre" itemprop="mainEntity" itemscope itemtype="https://schema.org/Person" itemref="profils-publics">
+    <section class="rf-shell home-intro" aria-labelledby="titre" itemprop="mainEntity" itemscope itemtype="https://schema.org/Person" itemref="profils-publics">
       <link itemprop="url" href="https://raphaelflipo.github.io/">
-      <div class="rf-hero__copy">
-        <meta itemprop="name" content="Raphaël Flipo">
-        <p class="rf-launch-label">COMMERCE · DÉVELOPPEMENT · LILLE</p>
-        <h1 id="titre">Raphaël Flipo<span>.</span></h1>
+      <div class="home-intro__identity">
+        <p class="home-intro__location">Lille, France</p>
+        <h1 id="titre" itemprop="name">Raphaël Flipo</h1>
+        <p class="home-intro__role">Commerce, développement logiciel et 3D</p>
+      </div>
+      <figure class="home-portrait">
+        <img src="/img/portrait.webp" srcset="/img/portrait-160.webp 160w, /img/portrait-256.webp 256w, /img/portrait.webp 605w" sizes="(max-width: 580px) 72px, (orientation: landscape) and (max-height: 520px) 48svh, (max-width: 900px) 30vw, 320px" width="605" height="807" alt="Raphaël Flipo" itemprop="image">
+      </figure>
+      <div class="home-intro__description">
         <meta itemprop="jobTitle" content="Assistant commercial et marketing">
-        <p class="portfolio-hero__role">Commercial et développeur à Lille</p>
-        <p class="rf-lead" itemprop="description">Je suis assistant commercial et marketing chez Florimond Desprez, en alternance avec l’Université de Lille. Sur mon temps libre, je développe des applications et je recrée des monoplaces de Formule 1 dans Blender.</p>
+        <p class="rf-lead" itemprop="description">Je suis assistant commercial et marketing chez Florimond Desprez, en alternance avec l’Université de Lille. Je développe aussi des applications et je modélise des monoplaces de Formule 1 dans Blender.</p>
         <div class="rf-actions">
-          <a class="rf-btn" href="#projets">Voir mes projets</a>
-          <a class="rf-btn rf-btn--outline" href="/cv/">Lire mon CV</a>
-          <a class="rf-link" href="mailto:r.flipob@gmail.com">M’écrire</a>
+          <a class="rf-btn" href="#projets">Voir les études de cas<span aria-hidden="true">↓</span></a>
+          <a class="rf-btn rf-btn--outline" href="/cv/">Consulter mon CV</a>
         </div>
       </div>
-      <figure class="rf-launch">
-        <picture>
-          <source media="(max-width: 720px)" srcset="/mercedes-w16/studio-800.webp">
-          <img src="/mercedes-w16/studio.webp" alt="Reconstitution Blender de la Mercedes W16 à Melbourne" width="1440" height="810" fetchpriority="high">
-        </picture>
-        <figcaption><a href="/studio-3d/">W16 · Melbourne 2025 <span aria-hidden="true">↗</span></a></figcaption>
-      </figure>
     </section>
 
-    <nav class="rf-shell signature-index" aria-label="Explorer le portfolio">
-      <a href="#parcours">Parcours professionnel</a>
-      <a href="#projets">Projets logiciels</a>
-      <a href="#collection-mercedes">Studio Formule 1</a>
-    </nav>
     <section class="rf-shell rf-section rf-projects" id="projets" aria-labelledby="titre-projets">
-      <div class="rf-section__head"><h2 id="titre-projets">Mes projets</h2></div>
-    <div class="rf-project-shortcuts"><a class="rf-link" href="/projets/">Parcourir tous les projets</a><button type="button" class="rf-shortcut-button" data-search-open hidden>Recherche rapide <kbd aria-hidden="true">⌘ K</kbd></button></div>
-      <section class="portfolio-group" aria-labelledby="titre-applications">
-        <h3 class="portfolio-group__title" id="titre-applications">Applications</h3>
-        <div class="signature-products">
-          <article class="portfolio-card signature-product" data-reveal>
-            <div class="portfolio-card__media portfolio-card__media--app">
-              <picture>
-                <source srcset="/img/boussole-apercu.webp" type="image/webp">
-                <img src="/img/boussole-app.jpg" alt="Un exemple de trajet en covoiturage dans La Boussole" width="1800" height="862" loading="lazy" decoding="async">
-              </picture>
-            </div>
-            <div class="portfolio-card__copy">
-              <h4><a href="/la-boussole/">La Boussole</a></h4>
-              <p>Une application de covoiturage pour savoir qui conduit, qui a besoin d’une place et où se retrouver avant un week-end scout.</p>
-              <p class="portfolio-card__tools">C++ · Qt / QML · Firebase</p>
-            </div>
-          </article>
-          <article class="portfolio-card signature-product" data-reveal>
-            <div class="portfolio-card__media portfolio-card__media--jarvis">
-              <picture>
-                <source srcset="/img/jarvis-apercu.webp" type="image/webp">
-                <img src="/img/jarvis-accueil.jpg" alt="L’écran d’accueil de Jarvis sur Mac" width="1800" height="1125" loading="lazy" decoding="async">
-              </picture>
-            </div>
-            <div class="portfolio-card__copy">
-              <h4><a href="/jarvis/">Jarvis</a></h4>
-              <p>Un assistant conversationnel qui s’exécute sur l’appareil, sans compte. La version Mac permet aussi de travailler sur des fichiers.</p>
-              <p class="portfolio-card__tools">Swift · Python · MLX</p>
-            </div>
-          </article>
+      <div class="home-work-heading">
+        <h2 id="titre-projets">Études de cas</h2>
+        <div class="rf-project-shortcuts">
+          <a class="rf-link" href="/projets/">Tous les projets</a>
+          <button type="button" class="rf-shortcut-button" data-search-open hidden>Recherche rapide <kbd aria-hidden="true">⌘ K</kbd></button>
         </div>
-      </section>
+      </div>
+      <ul class="home-cases" id="titre-applications" role="list">
+        <li>
+          <article class="home-case home-case--la-boussole">
+            <div class="home-case__visual">
+              <img src="/img/boussole-apercu.webp" alt="La Boussole affiche un trajet de covoiturage et les places disponibles" width="1200" height="575" loading="lazy" decoding="async">
+            </div>
+            <div class="home-case__description">
+              <h3><a href="/projets/la-boussole/">La Boussole<span aria-hidden="true">↗</span></a></h3>
+              <p>Avant un week-end scout, les familles et les conducteurs ont besoin du même décompte. La démo montre ce qui change lors d’une réservation ou d’une annulation.</p>
+              <a class="home-case__action" href="/la-boussole/demo.html">Essayer la démo fictive</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="home-case home-case--jarvis">
+            <div class="home-case__visual">
+              <img src="/img/jarvis-apercu.webp" alt="L’écran d’accueil de Jarvis sur Mac" width="1200" height="750" loading="lazy" decoding="async">
+            </div>
+            <div class="home-case__description">
+              <h3><a href="/projets/jarvis/">Jarvis<span aria-hidden="true">↗</span></a></h3>
+              <p>Jarvis fonctionne sur l’appareil. J’ai testé la reprise d’un téléchargement interrompu et la génération d’une réponse après avoir coupé le réseau.</p>
+              <a class="home-case__action" href="/jarvis/app/">Ouvrir Jarvis Local</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="home-case home-case--mercedes">
+            <div class="home-case__visual">
+              <img src="/mercedes-w16/studio-800.webp" alt="Rendu Blender de la Mercedes W16 dans sa configuration de Melbourne 2025" width="800" height="450" loading="lazy" decoding="async">
+            </div>
+            <div class="home-case__description">
+              <h3><a href="/projets/mercedes/">Mercedes W13–W16<span aria-hidden="true">↗</span></a></h3>
+              <p>J’ai modélisé quatre générations de monoplaces dans Blender. Le comparateur aligne les cadrages pour rendre visibles les différences de forme.</p>
+              <a class="home-case__action" href="/studio-3d/">Visiter le Studio 3D</a>
+            </div>
+          </article>
+        </li>
+      </ul>
+
       <section class="portfolio-group" id="collection-mercedes" aria-labelledby="titre-modeles">
         <div class="collection-heading">
           <h3 class="portfolio-group__title" id="titre-modeles">Mercedes en Formule 1 · 2022–2025</h3>
@@ -134,7 +149,7 @@
             <a class="rf-link" href="/mercedes-comparateur/?gauche=w15&amp;droite=w16">Comparer les monoplaces</a>
           </div>
         </div>
-        <ol class="portfolio-grid portfolio-grid--models portfolio-grid--mercedes mercedes-timeline signature-models">
+        <ol class="portfolio-grid portfolio-grid--models portfolio-grid--mercedes mercedes-timeline">
           <li class="portfolio-card">
             <div class="portfolio-card__media">
               <img src="/img/mercedes-w13.webp" alt="Rendu Blender de la Mercedes-AMG W13 à Bahreïn" width="1152" height="633" loading="lazy" decoding="async">
@@ -208,7 +223,7 @@
       <div class="rf-section__head"><h2 id="titre-parcours">Mon parcours professionnel</h2></div>
       <div class="rf-timeline signature-career" data-reveal>
         <article class="rf-job"><time datetime="2026-09">Depuis septembre 2026</time><div><h3>Assistant commercial et marketing</h3><p class="rf-company">Florimond Desprez · Cappelle-en-Pévèle</p><details><summary>Voir les missions</summary><p>Je participe au suivi commercial des betteraves fourragères et sucrières. Je prépare aussi des supports de communication et je travaille sur un outil de suivi des clients pour l’équipe.</p></details></div></article>
-        <article class="rf-job"><time datetime="2025-06">Juin 2025 à juin 2026</time><div><h3>Commercial terrain et communication</h3><p class="rf-company">Brasserie des Lys · Roubaix</p><details><summary>Voir les missions</summary><p>Je prospectais auprès des professionnels et des particuliers. Je m’occupais aussi des actions marketing et de la communication de la brasserie.</p></details></div></article>
+        <article class="rf-job"><time datetime="2025-06">Juin 2025 à juin 2026</time><div><h3>Commercial et directeur communication et marketing</h3><p class="rf-company">Brasserie des Lys · Roubaix</p><details><summary>Voir les missions</summary><p>Je prospectais auprès des professionnels et des particuliers. Je m’occupais aussi des actions marketing et de la communication de la brasserie.</p></details></div></article>
         <article class="rf-job"><time datetime="2024-12">Décembre 2024 à janvier 2025</time><div><h3>Stage commercial</h3><p class="rf-company">Renault · Roubaix</p><details><summary>Voir les missions</summary><p>Accueil en concession, conseil, prospection et remise des véhicules aux clients.</p></details></div></article>
       </div>
       <div class="portfolio-formation">
@@ -226,7 +241,7 @@
     <section class="rf-shell rf-section" id="contact" aria-labelledby="titre-contact">
       <div class="rf-contact">
         <h2 id="titre-contact">Me contacter</h2>
-        <p>Une question sur La Boussole ou Jarvis, ou une proposition professionnelle dans la région lilloise ? Tu peux m’écrire directement.</p>
+        <p>Une question sur La Boussole ou Jarvis, ou une proposition professionnelle dans la région lilloise ? Vous pouvez m’écrire directement.</p>
         <div class="rf-actions"><a class="rf-btn" href="mailto:r.flipob@gmail.com">r.flipob@gmail.com</a></div>
         <div class="rf-contact__links" id="profils-publics">
           <a itemprop="sameAs" href="https://www.linkedin.com/in/raphaelflipo" rel="me">Mon profil LinkedIn</a>

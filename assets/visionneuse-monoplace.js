@@ -1,4 +1,6 @@
-import { loadModel } from './charger-modele-3d.js?v=2';
+import { dracoDecoderPath, lightweightModel, loadModel, preferLightweightModel } from './charger-modele-3d.js?v=3';
+import { changeModelViewerOrbit, createCameraButtons, createFullscreen } from './commandes-3d.js';
+import { restoreCamera, saveCamera } from './vues-3d.js';
 
 const panel = document.querySelector('[data-model]');
 const viewer = panel.querySelector('model-viewer');
@@ -19,25 +21,54 @@ const copy = english ? {
   dialog: '3D viewer for the',
   retry: 'Try again',
   error: 'The 3D view is unavailable. The rendered images are still available on this page.',
-  loaded: 'Drag or use the arrow keys to rotate. Scroll or pinch to zoom. Home resets the view.',
+  loaded: 'Use the camera buttons or arrow keys to rotate. Home resets the view.',
   loading: 'Loading the',
-  degrees: 'degrees'
+  degrees: 'degrees',
+  loadHd: 'Load HD model', loadLight: 'Load lighter model',
+  hd: 'HD model.', light: 'Lighter model.'
 } : {
   before: 'Passer en plein écran',
   after: 'Quitter le plein écran',
   dialog: 'Visionneuse 3D de la',
   retry: 'Réessayer',
   error: 'La vue 3D est indisponible. Les rendus restent accessibles sur cette page.',
-  loaded: 'Fais glisser ou utilise les flèches pour pivoter. Utilise la molette ou pince l’écran pour zoomer. La touche Début réinitialise la vue.',
+  loaded: 'Les commandes de caméra et les flèches permettent de pivoter. La touche Début réinitialise la vue.',
   loading: 'Chargement de la',
-  degrees: 'degrés'
+  degrees: 'degrés',
+  loadHd: 'Charger le modèle HD', loadLight: 'Charger le modèle léger',
+  hd: 'Modèle HD.', light: 'Modèle léger.'
 };
 let compact = panel.clientWidth < 620;
-const inertOutsidePanel = [];
 let activeView;
 let loading = false;
+const sharedQuality = new URLSearchParams(location.search).get('qualite');
+let lightRequested = sharedQuality === 'hd' ? false : sharedQuality === 'eco' || preferLightweightModel();
+let activeLight = false;
+let retainedCamera = null;
+let retainedAngle = null;
 let workshopRequested = false;
 let photoRequested = false;
+viewer.setAttribute('disable-zoom', '');
+const quality = document.createElement('button');
+quality.type = 'button';
+quality.className = 'rf-btn rf-btn--outline';
+quality.hidden = true;
+loadButton.after(quality);
+
+function updateQuality() {
+  quality.hidden = !lightweightModel(panel.dataset.model);
+  quality.textContent = lightRequested ? copy.loadHd : copy.loadLight;
+  quality.setAttribute('aria-disabled', String(loading));
+}
+
+const cameraButtons = createCameraButtons(english, (yaw, pitch, zoom) => {
+  changeModelViewerOrbit(viewer, yaw, pitch, zoom);
+  activeView = null;
+  for (const button of views) button.setAttribute('aria-pressed', 'false');
+  panel.querySelector('.w16-observation')?.setAttribute('hidden', '');
+});
+controls.querySelector('.w13-angles').after(cameraButtons);
+
 function openPhotoTools(){
   const photo=controls.querySelector('.car-workshop');
   if(!photoRequested || !photo || photo.hidden)return;
@@ -164,77 +195,33 @@ function applySurface() {
 
 materialPicker?.addEventListener('change', applySurface);
 
-function updateExpandState() {
-  const expanded = document.fullscreenElement === panel || panel.classList.contains('is-expanded');
-  const label = expanded ? copy.after : copy.before;
-  expand.setAttribute('aria-label', label);
-  expand.title = label;
-  expand.setAttribute('aria-pressed', String(expanded));
-  if (activeView) selectView(activeView);
-}
-
-function setExpandedFallback(active) {
-  panel.classList.toggle('is-expanded', active);
-  if (active) {
-    panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-modal', 'true');
-    panel.setAttribute('aria-label', `${copy.dialog} ${panel.dataset.car}`);
-    for (let element = panel; element !== document.body; element = element.parentElement) {
-      for (const sibling of element.parentElement.children) {
-        if (sibling === element || sibling.inert) continue;
-        sibling.inert = true;
-        inertOutsidePanel.push(sibling);
-      }
-    }
-  } else {
-    panel.removeAttribute('role');
-    panel.removeAttribute('aria-modal');
-    panel.removeAttribute('aria-label');
-    for (const element of inertOutsidePanel.splice(0)) element.inert = false;
-  }
-  updateExpandState();
-}
-
-expand.addEventListener('click', async () => {
-  if (document.fullscreenElement === panel) {
-    await document.exitFullscreen();
-  } else if (panel.classList.contains('is-expanded')) {
-    setExpandedFallback(false);
-  } else if (document.fullscreenEnabled && panel.requestFullscreen) {
-    try {
-      await panel.requestFullscreen();
-    } catch {
-      setExpandedFallback(true);
-    }
-  } else {
-    setExpandedFallback(true);
-  }
-});
-document.addEventListener('fullscreenchange', updateExpandState);
-
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || !panel.classList.contains('is-expanded')) return;
-  setExpandedFallback(false);
-  expand.focus();
+const fullscreen = createFullscreen(panel, expand, {
+  className: 'is-expanded',
+  label: `${copy.dialog} ${panel.dataset.car}`,
+  enter: copy.before,
+  exit: copy.after,
+  text: false,
+  update: () => { if (activeView) selectView(activeView); }
 });
 
 function finishLoading() {
   loading = false;
   loadButton.removeAttribute('aria-disabled');
+  updateQuality();
 }
 
 function showError() {
   const focusWasInViewer = panel.contains(document.activeElement);
   finishLoading();
   panel.classList.remove('is-ready');
-  if (panel.classList.contains('is-expanded')) setExpandedFallback(false);
-  if (document.fullscreenElement === panel) document.exitFullscreen().catch(() => {});
+  delete panel.dataset.modelQuality;
+  if (fullscreen.expanded()) fullscreen.close({ focus: false });
   controls.hidden = true;
   expand.hidden = true;
   loadButton.hidden = false;
   loadButton.textContent = copy.retry;
   status.textContent = copy.error;
-  if (focusWasInViewer) loadButton.focus({ preventScroll: true });
+  if (focusWasInViewer && document.activeElement !== quality) loadButton.focus({ preventScroll: true });
 }
 
 viewer.addEventListener('error', showError);
@@ -249,14 +236,17 @@ viewer.addEventListener('load', () => {
   if (!drs.hidden) {
     viewer.animationName = 'DRS';
     viewer.pause();
-    slider.value = '0';
+    slider.value = retainedAngle ?? '0';
     updateDrs();
   }
-  resetCamera();
+  if (!retainedCamera || !restoreCamera(viewer, retainedCamera)) resetCamera();
+  retainedCamera = null;
+  retainedAngle = null;
   viewer.jumpCameraToGoal();
   applyLighting();
   applySurface();
-  status.textContent = copy.loaded;
+  panel.dataset.modelQuality = activeLight ? 'light' : 'hd';
+  status.textContent = `${copy.loaded} ${activeLight ? copy.light : copy.hd}`;
   if (focusWasOnLoad) initialView.focus({ preventScroll: true });
   if (!workshopRequested && controls.querySelector('.car-workshop')) {
     workshopRequested = true;
@@ -265,15 +255,31 @@ viewer.addEventListener('load', () => {
   }
 });
 
-loadButton.hidden = false;
-loadButton.addEventListener('click', async () => {
+async function openModel() {
   if (loading) return;
   loading = true;
   loadButton.setAttribute('aria-disabled', 'true');
+  updateQuality();
   status.textContent = `${copy.loading} ${panel.dataset.car}…`;
+  const lightweight = lightRequested && lightweightModel(panel.dataset.model);
+  activeLight = Boolean(lightweight);
   try {
-    await loadModel(viewer, panel.dataset.model, '/mercedes-w13/draco/', 2);
+    await loadModel(viewer, lightweight || panel.dataset.model, dracoDecoderPath, 2);
   } catch {
     showError();
   }
+}
+
+quality.addEventListener('click', () => {
+  if (loading) return;
+  retainedCamera = new URLSearchParams();
+  saveCamera(viewer, retainedCamera);
+  retainedAngle = viewer.loaded ? slider.value : null;
+  lightRequested = !lightRequested;
+  panel.classList.remove('is-ready');
+  loadButton.hidden = false;
+  openModel();
 });
+
+loadButton.hidden = false;
+loadButton.addEventListener('click', openModel);

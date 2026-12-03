@@ -1,4 +1,4 @@
-import '/assets/visionneuse-monoplace.js?v=3';
+import '/assets/visionneuse-monoplace.js?v=4';
 
 const panel = document.querySelector('#car-viewer');
 const picker = panel.querySelector('#car-driver');
@@ -10,7 +10,6 @@ const load = panel.querySelector('#car-load');
 const status = panel.querySelector('#car-status');
 const observation = panel.querySelector('.w16-observation');
 const initial = { src: poster.getAttribute('src'), srcset: poster.getAttribute('srcset') };
-const loadedVariants = new Map();
 const english = document.documentElement.lang.startsWith('en');
 
 function showObservation(text = '') {
@@ -24,11 +23,7 @@ for (const button of panel.querySelectorAll('[data-view]')) {
 viewer.addEventListener('camera-change', event => {
   if (event.detail.source === 'user-interaction' && !observation.hidden) showObservation();
 });
-viewer.addEventListener('load', () => {
-  showObservation();
-  loadedVariants.set(panel.dataset.model, viewer.src);
-});
-viewer.addEventListener('error', () => loadedVariants.delete(panel.dataset.model));
+viewer.addEventListener('load', () => showObservation());
 
 const isLoading = () => load.getAttribute('aria-disabled') === 'true';
 new MutationObserver(() => {
@@ -74,13 +69,5 @@ picker.addEventListener('change', () => {
   panel.classList.remove('is-ready');
   controls.hidden = true;
   expand.hidden = true;
-  const cachedUrl = loadedVariants.get(panel.dataset.model);
-  if (cachedUrl) {
-    load.setAttribute('aria-disabled', 'true');
-    status.textContent = english ? `Loading the W16 no. ${panel.dataset.driver}…`
-      : `Chargement de la W16 n° ${panel.dataset.driver}…`;
-    viewer.src = cachedUrl;
-  } else {
-    load.click();
-  }
+  load.click();
 });

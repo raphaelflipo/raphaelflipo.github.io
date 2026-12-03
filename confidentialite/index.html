@@ -16,32 +16,66 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/refonte.css">
   <script src="/assets/theme.js"></script>
-  <script src="/assets/menu.js" defer></script>
+  <script src="/assets/menu.js?v=7" defer></script>
   <link rel="stylesheet" href="/assets/portfolio-v4.css">
 </head>
 <body>
   <a class="rf-skip" href="#contenu">Aller au contenu</a>
-  <header class="rf-header">
+  <header class="rf-header" data-portfolio-nav>
     <div class="rf-shell rf-header__inner">
       <a class="rf-brand" href="/">Raphaël <span>Flipo.</span></a>
-      <a class="rf-lang" href="/en/confidentialite/" lang="en" hreflang="en" aria-label="English">EN</a>
+      <nav class="rf-nav rf-nav--desktop" aria-label="Navigation principale">
+        <a href="/projets/">Projets</a>
+        <a href="/studio-3d/">Studio 3D</a>
+        <a href="/#parcours">Parcours</a>
+        <a href="/cv/">CV</a>
+        <a href="/#contact">Contact</a>
+        <a class="rf-search-link" href="/projets/#projet-recherche" data-search-link>Rechercher</a>
+      </nav>
+      <div class="rf-nav-tools">
+        <a class="rf-lang" href="/en/confidentialite/" lang="en" hreflang="en" aria-label="English">EN</a>
+        <button class="rf-theme-button" id="theme-toggle" type="button" aria-label="Thème sombre" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+          </svg>
+        </button>
+        <details class="rf-menu">
+          <summary>Menu</summary>
+          <nav aria-label="Navigation mobile">
+            <a href="/projets/">Projets</a>
+            <a href="/studio-3d/">Studio 3D</a>
+            <a href="/#parcours">Parcours</a>
+            <a href="/cv/">CV</a>
+            <a href="/#contact">Contact</a>
+            <a class="rf-search-link" href="/projets/#projet-recherche" data-search-link>Rechercher</a>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
   <main id="contenu" class="rf-shell rf-detail rf-legal" tabindex="-1">
     <h1>Mentions légales et confidentialité</h1>
     <section>
       <h2>Édition et hébergement</h2>
-      <p>Raphaël Flipo édite ce portfolio personnel. Le site est hébergé par GitHub Pages. Pour une question concernant le site ou vos données, écrivez-moi à <a href="mailto:r.flipob@gmail.com">r.flipob@gmail.com</a>.</p>
+      <p>Raphaël Flipo édite ce portfolio personnel. GitHub Pages héberge le site. GitHub journalise l’adresse IP des visiteurs pour la sécurité de son service. Pour une question concernant le site ou vos données, écrivez-moi à <a href="mailto:r.flipob@gmail.com">r.flipob@gmail.com</a>.</p>
       <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Politique de confidentialité de GitHub</a></p>
     </section>
     <section>
-      <h2>Préférences et contact</h2>
-      <p>Les pages du portfolio n’utilisent ni mesure d’audience ni cookie publicitaire. Votre navigateur peut conserver vos choix de thème et de langue sur cet appareil. Vous pouvez effacer ces réglages dans les données du site de votre navigateur.</p>
-      <p>Le lien de contact ouvre votre messagerie. J’utilise les informations que vous m’envoyez pour répondre à votre message.</p>
+      <h2>Préférences sur votre appareil</h2>
+      <p>Votre navigateur peut conserver vos choix de thème et de langue pour les retrouver à votre prochaine visite. Vous pouvez effacer ces réglages dans les données du site de votre navigateur.</p>
+    </section>
+    <section>
+      <h2>Messages de contact</h2>
+      <p>Le lien de contact ouvre votre messagerie. Je reçois les messages à l’adresse Gmail indiquée ci-dessus. Je traite votre adresse, votre message et les pièces jointes que vous choisissez d’envoyer pour répondre aux demandes personnelles ou professionnelles et assurer le suivi des échanges.</p>
+      <p>Ce traitement repose sur mon intérêt légitime à recevoir, traiter et suivre ces demandes, au titre de l’article 6, paragraphe 1, point f du RGPD. Je n’utilise pas vos données à des fins publicitaires et je ne les revends pas.</p>
+      <p>Je conserve les messages dans ma boîte de travail pendant la durée nécessaire au suivi, au maximum 12 mois après le dernier échange. Une conservation plus longue peut être nécessaire pour respecter une obligation légale ou pour un motif particulier dûment justifié. Je vérifie manuellement les messages une fois par mois.</p>
+      <p>Google fournit Gmail et peut traiter les données en dehors de l’Espace économique européen. Google décrit ses <a href="https://policies.google.com/privacy?hl=fr">pratiques de confidentialité</a> et les <a href="https://policies.google.com/privacy/frameworks?hl=fr">garanties applicables aux transferts</a>.</p>
+      <p>Vous pouvez m’écrire à la même adresse pour exercer vos droits d’accès, de rectification, d’effacement, de limitation et, lorsque ce droit s’applique, d’opposition. Vous pouvez aussi <a href="https://www.cnil.fr/fr/agir/saisir-la-cnil">adresser une réclamation à la CNIL</a>.</p>
     </section>
     <section>
       <h2>Applications et projets 3D</h2>
-      <p><a href="/jarvis/#confidentialite">Jarvis</a> et <a href="/la-boussole/confidentialite.html">La Boussole</a> détaillent les données traitées dans leurs propres pages. Les projets 3D Mercedes et Formule 1 sont des réalisations personnelles indépendantes. Les marques et logos appartiennent à leurs titulaires.</p>
+      <p>Dans <a href="/jarvis/#confidentialite">Jarvis Web</a>, les messages restent dans votre navigateur. Par défaut, ils sont effacés au rechargement ou à la fermeture de l’onglet. Vous pouvez choisir de conserver jusqu’à 40 messages récents dans le profil du navigateur et les effacer dans les réglages. Le téléchargement d’un modèle transmet à Hugging Face des données de connexion comme votre adresse IP. Le texte des échanges reste sur votre appareil.</p>
+      <p>La page d’action de compte de <a href="/la-boussole/confidentialite.html">La Boussole</a> utilise Firebase Authentication. La démo publique utilise des données fictives. Les projets 3D Mercedes et Formule 1 sont des réalisations personnelles indépendantes. Les marques et logos appartiennent à leurs titulaires.</p>
     </section>
   </main>
   <footer class="rf-footer"><div class="rf-shell rf-footer__inner"><span>© 2026 Raphaël Flipo</span><a href="/">Retour à l’accueil</a></div></footer>

@@ -4,6 +4,8 @@ const entries = [
   ['/projets/', 'Tous les projets', 'All projects', 'portfolio recherche search'],
   ['/projets/la-boussole/', 'Étude de cas La Boussole', 'La Boussole case study', 'covoiturage scout carpool'],
   ['/la-boussole/', 'La Boussole', 'La Boussole', 'transport application'],
+  ['/projets/jarvis/', 'Étude de cas Jarvis', 'Jarvis case study', 'modèle local offline'],
+  ['/projets/mercedes/', 'Étude de cas Mercedes', 'Mercedes case study', 'blender comparateur aileron'],
   ['/jarvis/', 'Jarvis', 'Jarvis', 'logiciel software assistant'],
   ['/studio-3d/', 'Studio 3D', '3D Studio', 'blender formules f1 garage'],
   ['/mercedes-w13/', 'Mercedes W13', 'Mercedes W13', 'bahreïn bahrain 2022'],
@@ -49,24 +51,35 @@ function createSearch() {
   input.type = 'search';
   input.autocomplete = 'off';
   input.maxLength = 100;
-  input.setAttribute('aria-label', english ? 'Filter pages' : 'Filtrer les pages');
+  input.id = 'rf-search-input';
+  const label = document.createElement('label');
+  label.htmlFor = input.id;
+  label.textContent = english ? 'Filter pages' : 'Filtrer les pages';
   list = document.createElement('ul');
   const status = document.createElement('p');
   status.setAttribute('role', 'status');
+  status.setAttribute('aria-atomic', 'true');
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'rf-btn rf-btn--outline';
   close.textContent = english ? 'Close' : 'Fermer';
   close.addEventListener('click', () => dialog.close());
-  dialog.append(heading, input, status, list, close);
+  dialog.append(heading, label, input, status, list, close);
   document.body.append(dialog);
 
   function render() {
     const terms = searchText(input.value).trim().split(/\s+/).filter(Boolean);
     const visible = entries.filter(([,fr,en,keywords]) => terms.every(term => searchText(fr + ' ' + en + ' ' + keywords).includes(term)));
-    status.textContent = visible.length > limit && terms.length
-      ? (english ? 'Refine the search to see more specific results.' : 'Précisez la recherche pour affiner les résultats.')
-      : visible.length ? '' : (english ? 'No matching pages.' : 'Aucune page correspondante.');
+    const count = visible.length;
+    if (count === 0) {
+      status.textContent = english ? 'No matching pages.' : 'Aucune page correspondante.';
+    } else if (count > limit) {
+      status.textContent = english ? `${limit} of ${count} results. Refine the search.` : `${limit} résultats sur ${count}. Affinez la recherche.`;
+    } else {
+      status.textContent = english
+        ? `${count} ${count === 1 ? 'result' : 'results'}.`
+        : `${count} ${count === 1 ? 'résultat' : 'résultats'}.`;
+    }
     list.replaceChildren(...visible.slice(0, limit).map(([path,fr,en]) => {
       const item = document.createElement('li');
       const link = document.createElement('a');
@@ -78,7 +91,11 @@ function createSearch() {
   }
 
   input.addEventListener('input', render);
-  dialog.addEventListener('close', () => trigger?.focus());
+  dialog.addEventListener('close', () => {
+    const alternatives = document.querySelectorAll('.rf-nav--desktop [data-search-link], .rf-menu summary');
+    const target = [trigger, ...alternatives].find(element => element?.getClientRects().length);
+    target?.focus({ preventScroll: true });
+  });
   dialog.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       event.preventDefault();

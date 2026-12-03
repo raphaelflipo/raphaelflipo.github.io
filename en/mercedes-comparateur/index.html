@@ -16,9 +16,9 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/refonte.css">
-  <link rel="stylesheet" href="/mercedes-comparateur/comparateur.css?v=3">
+  <link rel="stylesheet" href="/mercedes-comparateur/comparateur.css?v=4">
   <script src="/assets/theme.js"></script>
-  <script src="/assets/menu.js?v=5" defer></script>
+  <script src="/assets/menu.js?v=7" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
   <meta property="og:title" content="Compare Mercedes F1 cars in 3D">
@@ -28,28 +28,47 @@
   <meta property="og:image:alt" content="Front three-quarter Blender render of the No. 63 Mercedes-AMG W16">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="modulepreload" href="/mercedes-comparateur/configuration.js">
-  <script type="module" src="/mercedes-comparateur/comparateur.js?v=5"></script>
+  <script type="module" src="/mercedes-comparateur/comparateur.js?v=6"></script>
   <link rel="stylesheet" href="/assets/portfolio-v4.css?v=4.1">
   <link rel="stylesheet" href="/assets/signature.css?v=5">
   <script type="module" src="/assets/signature.js?v=4.1"></script>
+  <link rel="stylesheet" href="/assets/commandes-3d.css">
 </head>
 <body>
   <a class="rf-skip" href="#contenu">Skip to content</a>
-  <header class="rf-header">
+  <header class="rf-header" data-portfolio-nav>
     <div class="rf-shell rf-header__inner">
       <a class="rf-brand" href="/en/">Raphaël <span>Flipo.</span></a>
       <nav class="rf-nav rf-nav--desktop" aria-label="Main navigation">
-        <a href="/en/#projets">Projects</a><a href="/en/#competences">Skills</a><a href="/en/#parcours">Experience</a><a href="/cv/en/">CV</a><a href="/en/#contact" class="rf-nav__contact">Contact</a><a class="rf-lang" data-language="fr" href="/mercedes-comparateur/" hreflang="fr" lang="fr" aria-label="Lire cette page en français">FR</a>
+        <a href="/en/projets/">Projects</a>
+        <a href="/en/studio-3d/">3D Studio</a>
+        <a href="/en/#parcours">Career</a>
+        <a href="/cv/en/">CV</a>
+        <a href="/en/#contact">Contact</a>
+        <a class="rf-search-link" href="/en/projets/#projet-recherche" data-search-link>Search</a>
       </nav>
-      <details class="rf-menu">
-        <summary>Menu</summary>
-        <nav aria-label="Mobile navigation">
-          <a href="/en/#projets">Projects</a><a href="/en/#competences">Skills</a><a href="/en/#parcours">Experience</a><a href="/cv/en/">CV</a><a href="/en/#contact">Contact</a><a class="rf-lang" data-language="fr" href="/mercedes-comparateur/" hreflang="fr" lang="fr" aria-label="Lire cette page en français">FR</a>
-        </nav>
-      </details>
+      <div class="rf-nav-tools">
+        <a class="rf-lang" href="/mercedes-comparateur/" lang="fr" hreflang="fr" aria-label="Français">FR</a>
+        <button class="rf-theme-button" id="theme-toggle" type="button" aria-label="Dark theme" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+          </svg>
+        </button>
+        <details class="rf-menu">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile navigation">
+            <a href="/en/projets/">Projects</a>
+            <a href="/en/studio-3d/">3D Studio</a>
+            <a href="/en/#parcours">Career</a>
+            <a href="/cv/en/">CV</a>
+            <a href="/en/#contact">Contact</a>
+            <a class="rf-search-link" href="/en/projets/#projet-recherche" data-search-link>Search</a>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
-  <main id="contenu" class="rf-shell cmp">
+  <main id="contenu" class="rf-shell cmp" tabindex="-1">
     <section class="cmp-intro" aria-labelledby="titre">
       <nav class="cmp-nav" aria-label="Mercedes collection">
         <a href="/en/studio-3d/">← 3D studio</a>
@@ -96,7 +115,7 @@
           <label>Finish <select id="cmp-material"><option value="paint">Liveries</option><option value="clay">Neutral grey</option><option value="wire">Wireframe</option></select></label>
           <label>Align at <select id="cmp-align"><option value="chassis">Front of cockpit</option><option value="front">Front axle</option><option value="rear">Rear axle</option></select></label>
           <label>Lighting <select id="cmp-light"><option value="graphite">Graphite</option><option value="studio">Bright studio</option></select></label>
-          <label>Quality <select id="cmp-quality"><option value="auto">Automatic</option><option value="eco">Economy</option></select></label>
+          <label>Quality <select id="cmp-quality"><option value="auto">Automatic</option><option value="eco">Economy</option><option value="hd">HD</option></select></label>
         </div>
         <div class="cmp-overlay-tools" id="cmp-overlay-tools" hidden>
           <label>Overlay method <select id="cmp-composite"><option value="mix">Blend</option><option value="wipe">Wipe</option><option value="independent">Separate opacity</option></select></label>
@@ -141,7 +160,7 @@
             <p id="cmp-section-explanation">The slice is a 24 cm band centred at X, measured rearwards in the shared coordinate system. It displays the existing meshes and leaves cut surfaces open.</p>
           </div>
         </div>
-        <p class="cmp-help" id="cmp-help">Drag to rotate and pinch to zoom. With the 3D view focused, use the arrow keys and + or −.</p>
+        <p class="cmp-help" id="cmp-help">Use the camera controls to rotate and zoom. With the 3D view focused, use the arrow keys and + or −.</p>
       </div>
     </section>
     <section class="cmp-technical" aria-labelledby="cmp-tech-title">

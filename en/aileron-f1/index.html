@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'sha256-yhlpZVZMy2vXExwTGihUWVSrOxyhMuvj+Ygg7pyBWek='; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Rotate my 3D Formula 1 rear wing model to inspect its profiles and endplates. The GLB file is available to download."><meta name="theme-color" content="#163c2a"><title>F1 rear wing in 3D | Raphaël Flipo</title><link rel="canonical" href="https://raphaelflipo.github.io/en/aileron-f1/">
+  <link rel="alternate" hreflang="fr" href="https://raphaelflipo.github.io/aileron-f1/">
+  <link rel="alternate" hreflang="en" href="https://raphaelflipo.github.io/en/aileron-f1/">
+  <link rel="alternate" hreflang="x-default" href="https://raphaelflipo.github.io/aileron-f1/">
 <meta name="author" content="Raphaël Flipo">
-<link rel="alternate" hreflang="fr" href="https://raphaelflipo.github.io/aileron-f1/">
-<link rel="alternate" hreflang="en" href="https://raphaelflipo.github.io/en/aileron-f1/">
-<link rel="alternate" hreflang="x-default" href="https://raphaelflipo.github.io/aileron-f1/">
 <meta property="og:site_name" content="Raphaël Flipo">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
@@ -19,12 +19,43 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/refonte.css"><link rel="stylesheet" href="/aileron-f1/visionneuse.css">
 <script type="module" src="/aileron-f1/visionneuse.js"></script>
 <script src="/assets/theme.js"></script>
-  <script src="/assets/menu.js" defer></script>
+  <script src="/assets/menu.js?v=7" defer></script>
   <link rel="stylesheet" href="/assets/portfolio-v4.css">
 </head>
 <body><a class="rf-skip" href="#contenu">Skip to content</a>
-<header class="rf-header"><div class="rf-shell rf-header__inner"><a class="rf-brand" href="/en/">Raphaël <span>Flipo.</span></a><nav class="rf-nav rf-nav--desktop" aria-label="Main navigation"><a href="/en/#projets">Projects</a><a href="/en/#competences">Skills</a><a href="/en/#parcours">Experience</a><a href="/cv/en/">CV</a><a href="/en/#contact" class="rf-nav__contact">Contact</a><a class="rf-lang" data-language="fr" href="/aileron-f1/" hreflang="fr" lang="fr" aria-label="Lire cette page en français">FR</a></nav><details class="rf-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="/en/#projets">Projects</a><a href="/en/#competences">Skills</a><a href="/en/#parcours">Experience</a><a href="/cv/en/">CV</a><a href="/en/#contact">Contact</a><a class="rf-lang" data-language="fr" href="/aileron-f1/" hreflang="fr" lang="fr" aria-label="Lire cette page en français">FR</a></nav></details></div></header>
-<main id="contenu">
+<header class="rf-header" data-portfolio-nav>
+    <div class="rf-shell rf-header__inner">
+      <a class="rf-brand" href="/en/">Raphaël <span>Flipo.</span></a>
+      <nav class="rf-nav rf-nav--desktop" aria-label="Main navigation">
+        <a href="/en/projets/">Projects</a>
+        <a href="/en/studio-3d/">3D Studio</a>
+        <a href="/en/#parcours">Career</a>
+        <a href="/cv/en/">CV</a>
+        <a href="/en/#contact">Contact</a>
+        <a class="rf-search-link" href="/en/projets/#projet-recherche" data-search-link>Search</a>
+      </nav>
+      <div class="rf-nav-tools">
+        <a class="rf-lang" href="/aileron-f1/" lang="fr" hreflang="fr" aria-label="Français">FR</a>
+        <button class="rf-theme-button" id="theme-toggle" type="button" aria-label="Dark theme" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+          </svg>
+        </button>
+        <details class="rf-menu">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile navigation">
+            <a href="/en/projets/">Projects</a>
+            <a href="/en/studio-3d/">3D Studio</a>
+            <a href="/en/#parcours">Career</a>
+            <a href="/cv/en/">CV</a>
+            <a href="/en/#contact">Contact</a>
+            <a class="rf-search-link" href="/en/projets/#projet-recherche" data-search-link>Search</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+<main id="contenu" tabindex="-1">
 <section class="rf-shell rf-detail" aria-labelledby="titre"><div class="rf-detail__intro"><a class="rf-link" href="/en/studio-3d/">← 3D studio</a><p class="rf-eyebrow">School project · Engineering science</p><h1 id="titre">Modelling a Formula 1 rear wing in 3D</h1><p class="rf-detail__lead">In my final year of secondary school, I modelled an F1 rear wing for an engineering science project. Rotate the assembly to see how the wing profiles join the two endplates.</p><div class="rf-details"><span>Final year of secondary school</span><span>2023–2024</span><span>CAD</span><span>3D modelling</span></div></div>
   <div class="rf-wing-viewer" id="wing-viewport" data-model="/aileron-f1/aileron-F1-2019.glb">
     <div class="rf-wing-viewer__top">

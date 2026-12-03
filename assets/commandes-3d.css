@@ -1,0 +1,36 @@
+.scene-camera-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: center;
+}
+
+.scene-camera-buttons button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: .3rem .6rem;
+  border: 1px solid var(--rf-control-border, var(--rf-muted));
+  border-radius: .45rem;
+  background: var(--rf-paper);
+  color: var(--rf-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.scene-camera-buttons[hidden] {
+  display: none;
+}
+
+.w13-viewer :is(select, .w13-angles button, .car-workshop button),
+.garage-frame :is(select, .garage-toolbar .rf-btn--outline) {
+  border-color: var(--rf-control-border, var(--rf-muted));
+}
+
+.w13-viewer .car-statusbar button,
+.garage-toolbar .rf-btn {
+  min-height: 44px;
+}
+
+:is(.w13-viewer, .garage-frame) button[aria-disabled="true"] {
+  cursor: progress;
+}

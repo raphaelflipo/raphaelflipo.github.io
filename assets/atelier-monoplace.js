@@ -267,7 +267,8 @@ export function setupWorkshop(panel, viewer, controls, viewButtons) {
     for (const [name, value] of Object.entries({
       pilote: panel.dataset.driver, lumiere: panel.dataset.light,
       matiere: panel.dataset.surface, drs: controls.querySelector('.w13-drs input').value,
-      fond: backdrop.value, piece: selected
+      fond: backdrop.value, piece: selected,
+      qualite: panel.dataset.modelQuality === 'light' ? 'eco' : 'hd'
     })) if (value != null) url.searchParams.set(name, value);
     url.hash = panel.id;
     saveCamera(viewer, url.searchParams);

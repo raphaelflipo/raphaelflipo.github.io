@@ -75,9 +75,9 @@
   color: var(--rf-text);
   background: var(--rf-paper);
   padding: 8px 11px;
-  border: 1px solid var(--rf-border);
+  border: 1px solid var(--rf-control-border, var(--rf-muted));
   border-radius: 8px;
-  min-height: 42px;
+  min-height: 44px;
   font: inherit;
 }
 .cmp select {
@@ -94,7 +94,7 @@
   background: var(--rf-soft);
 }
 .cmp button:focus-visible, .cmp select:focus-visible, .cmp input:focus-visible, .cmp canvas:focus-visible {
-  outline: 2px solid var(--rf-green);
+  outline: 3px solid var(--rf-focus, var(--rf-green));
   outline-offset: 3px;
 }
 .cmp button:disabled, .cmp select:disabled, .cmp input:disabled {
@@ -143,14 +143,16 @@
 }
 .cmp-stage > canvas {
   display: block;
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
   cursor: grab;
 }
 .cmp-stage > canvas:active {
   cursor: grabbing;
 }
 .cmp-stage > canvas:focus-visible {
+  outline-color: white;
   outline-offset: -4px;
+  box-shadow: inset 0 0 0 7px #122522;
 }
 .cmp-posters, .cmp-labels {
   display: grid;
@@ -326,8 +328,8 @@
 .cmp-segment span {
   display: inline-flex;
   align-items: center;
-  min-height: 42px;
-  border: 1px solid var(--rf-border);
+  min-height: 44px;
+  border: 1px solid var(--rf-control-border, var(--rf-muted));
   border-radius: 8px;
   padding: 8px 13px;
   font-size: .88rem;
@@ -339,7 +341,7 @@
   border-color: var(--rf-dark);
 }
 .cmp-segment :focus-visible + span {
-  outline: 2px solid var(--rf-green);
+  outline: 3px solid var(--rf-focus, var(--rf-green));
   outline-offset: 3px;
 }
 .cmp-sync, .cmp-help {
@@ -441,7 +443,10 @@
   gap: 6px;
 }
 .cmp-orientation button {
-  min-width: 41px;
+  min-width: 44px;
+}
+.cmp .scene-camera-buttons {
+  margin-block: .6rem;
 }
 .cmp-help {
   margin: 11px 0 0;
@@ -538,12 +543,16 @@
 .cmp-panel:fullscreen, .cmp-panel.cmp-expanded {
   background: var(--rf-paper);
   overflow-y: auto;
+  overscroll-behavior: contain;
   border-radius: 0;
 }
 .cmp-panel.cmp-expanded {
   position: fixed;
   inset: 0;
   z-index: 200;
+}
+body:has(.cmp-panel.cmp-expanded) {
+  overflow: hidden;
 }
 .cmp-panel:is(:fullscreen,.cmp-expanded) .cmp-stage {
   height: min(62vh, 650px);

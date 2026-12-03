@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="/assets/photo-3d.css">
   <link rel="stylesheet" href="/assets/collection-mercedes.css">
   <script src="/assets/theme.js"></script>
-  <script src="/assets/menu.js?v=5" defer></script>
+  <script src="/assets/menu.js?v=7" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Raphaël Flipo">
@@ -31,28 +31,47 @@
   <meta property="og:image" content="https://raphaelflipo.github.io/mercedes-w16/studio.webp">
   <meta property="og:image:alt" content="Front three-quarter Blender render of the No. 63 Mercedes-AMG W16">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="module" src="/mercedes-w16/pilote.js?v=3"></script>
+  <script type="module" src="/mercedes-w16/pilote.js?v=4"></script>
   <link rel="stylesheet" href="/assets/portfolio-v4.css?v=4.1">
   <link rel="stylesheet" href="/assets/signature.css?v=5">
   <script type="module" src="/assets/signature.js?v=4.1"></script>
+  <link rel="stylesheet" href="/assets/commandes-3d.css">
 </head>
 <body>
   <a class="rf-skip" href="#contenu">Skip to content</a>
-  <header class="rf-header">
+  <header class="rf-header" data-portfolio-nav>
     <div class="rf-shell rf-header__inner">
       <a class="rf-brand" href="/en/">Raphaël <span>Flipo.</span></a>
       <nav class="rf-nav rf-nav--desktop" aria-label="Main navigation">
-        <a href="/en/#projets">Projects</a><a href="/en/#competences">Skills</a><a href="/en/#parcours">Experience</a><a href="/cv/en/">CV</a><a href="/en/#contact" class="rf-nav__contact">Contact</a><a class="rf-lang" data-language="fr" href="/mercedes-w16/" hreflang="fr" lang="fr" aria-label="Lire cette page en français">FR</a>
+        <a href="/en/projets/">Projects</a>
+        <a href="/en/studio-3d/">3D Studio</a>
+        <a href="/en/#parcours">Career</a>
+        <a href="/cv/en/">CV</a>
+        <a href="/en/#contact">Contact</a>
+        <a class="rf-search-link" href="/en/projets/#projet-recherche" data-search-link>Search</a>
       </nav>
-      <details class="rf-menu">
-        <summary>Menu</summary>
-        <nav aria-label="Mobile navigation">
-          <a href="/en/#projets">Projects</a><a href="/en/#competences">Skills</a><a href="/en/#parcours">Experience</a><a href="/cv/en/">CV</a><a href="/en/#contact">Contact</a><a class="rf-lang" data-language="fr" href="/mercedes-w16/" hreflang="fr" lang="fr" aria-label="Lire cette page en français">FR</a>
-        </nav>
-      </details>
+      <div class="rf-nav-tools">
+        <a class="rf-lang" href="/mercedes-w16/" lang="fr" hreflang="fr" aria-label="Français">FR</a>
+        <button class="rf-theme-button" id="theme-toggle" type="button" aria-label="Dark theme" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+          </svg>
+        </button>
+        <details class="rf-menu">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile navigation">
+            <a href="/en/projets/">Projects</a>
+            <a href="/en/studio-3d/">3D Studio</a>
+            <a href="/en/#parcours">Career</a>
+            <a href="/cv/en/">CV</a>
+            <a href="/en/#contact">Contact</a>
+            <a class="rf-search-link" href="/en/projets/#projet-recherche" data-search-link>Search</a>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
-  <main id="contenu" class="rf-shell w13">
+  <main id="contenu" class="rf-shell w13" tabindex="-1">
     <section aria-labelledby="titre">
       <div class="w13-intro">
         <div class="car-navigation">

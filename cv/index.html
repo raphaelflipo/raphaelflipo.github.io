@@ -11,9 +11,9 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IRqAIxdo2/iEB0GnKwKU16uREP36J0JIPJe6u5vqKUU='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://raphaelflipo.github.io/cv/">
-<link rel="alternate" hreflang="fr" href="https://raphaelflipo.github.io/cv/">
-<link rel="alternate" hreflang="en" href="https://raphaelflipo.github.io/cv/en/">
-<link rel="alternate" hreflang="x-default" href="https://raphaelflipo.github.io/cv/">
+  <link rel="alternate" hreflang="fr" href="https://raphaelflipo.github.io/cv/">
+  <link rel="alternate" hreflang="en" href="https://raphaelflipo.github.io/cv/en/">
+  <link rel="alternate" hreflang="x-default" href="https://raphaelflipo.github.io/cv/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -37,40 +37,45 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Raphaël Flipo", "url": "https://raphaelflipo.github.io/", "image": "https://raphaelflipo.github.io/img/portrait.jpg", "jobTitle": "Assistant commercial et marketing", "worksFor": {"@type": "Organization", "name": "Florimond Desprez"}, "sameAs": ["https://www.linkedin.com/in/raphaelflipo", "https://github.com/raphaelflipo"]}</script>
 <link rel="stylesheet" href="/assets/refonte.css">
 <link rel="stylesheet" href="/assets/pages-secondaires.css">
-<script src="/assets/menu.js?v=5" defer></script>
+<script src="/assets/menu.js?v=7" defer></script>
   <link rel="stylesheet" href="/assets/portfolio-v4.css?v=4.1">
   <link rel="stylesheet" href="/assets/signature.css?v=5">
   <script type="module" src="/assets/signature.js?v=4.1"></script>
 </head>
 <body class="cv-page">
 <a class="rf-skip" href="#main">Aller au contenu</a>
-<header class="rf-header rf-secondary-header">
-  <div class="rf-shell rf-header__inner">
-    <a class="rf-brand" href="/" aria-label="Raphaël Flipo, accueil">Raphaël <span>Flipo.</span></a>
-    <nav class="rf-nav rf-nav--desktop" aria-label="Navigation principale">
-      <a href="/#projets">Projets</a>
-      <a href="/#competences">Compétences</a>
-      <a href="/#parcours">Parcours</a>
-      <a href="/cv/" aria-current="page">CV</a>
-      <a href="/#contact" class="rf-nav__contact">Contact</a>
-    </nav>
-    <div class="rf-secondary-tools">
-      <button type="button" class="rf-theme-button" id="theme-toggle" aria-label="Changer de thème" hidden>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
-      </button>
-      <details class="rf-menu">
-        <summary>Menu</summary>
-        <nav aria-label="Navigation mobile">
-          <a href="/#projets">Projets</a>
-          <a href="/#competences">Compétences</a>
-          <a href="/#parcours">Parcours</a>
-          <a href="/cv/" aria-current="page">CV</a>
-          <a href="/#contact">Contact</a>
-        </nav>
-      </details>
+<header class="rf-header rf-secondary-header" data-portfolio-nav>
+    <div class="rf-shell rf-header__inner">
+      <a class="rf-brand" href="/">Raphaël <span>Flipo.</span></a>
+      <nav class="rf-nav rf-nav--desktop" aria-label="Navigation principale">
+        <a href="/projets/">Projets</a>
+        <a href="/studio-3d/">Studio 3D</a>
+        <a href="/#parcours">Parcours</a>
+        <a href="/cv/" aria-current="page">CV</a>
+        <a href="/#contact">Contact</a>
+        <a class="rf-search-link" href="/projets/#projet-recherche" data-search-link>Rechercher</a>
+      </nav>
+      <div class="rf-nav-tools">
+        <a class="rf-lang" href="/cv/en/" lang="en" hreflang="en" aria-label="English">EN</a>
+        <button class="rf-theme-button" id="theme-toggle" type="button" aria-label="Thème sombre" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+          </svg>
+        </button>
+        <details class="rf-menu">
+          <summary>Menu</summary>
+          <nav aria-label="Navigation mobile">
+            <a href="/projets/">Projets</a>
+            <a href="/studio-3d/">Studio 3D</a>
+            <a href="/#parcours">Parcours</a>
+            <a href="/cv/" aria-current="page">CV</a>
+            <a href="/#contact">Contact</a>
+            <a class="rf-search-link" href="/projets/#projet-recherche" data-search-link>Rechercher</a>
+          </nav>
+        </details>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
 <main id="main" tabindex="-1">
 <div class="wrap cv-toolbar">
 <nav class="language-switch" aria-label="Langue du CV">

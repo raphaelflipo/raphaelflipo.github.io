@@ -1,21 +1,3 @@
-const menu = document.querySelector('.rf-menu');
-const navigation = menu?.querySelector('nav');
-if (navigation) {
-  const english = document.documentElement.lang === 'en';
-  const catalogue = english ? '/en/projets/' : '/projets/';
-  if (!navigation.querySelector(`a[href="${catalogue}"]`)) {
-    const link = document.createElement('a');
-    link.href = catalogue;
-    link.textContent = english ? 'Project catalogue' : 'Catalogue des projets';
-    navigation.append(link);
-  }
-  navigation.setAttribute('aria-label', english ? 'Explore the portfolio' : 'Explorer le portfolio');
-  menu.closest('.rf-header')?.classList.add('signature-header');
-  menu.addEventListener('click', event => {
-    if (event.target.closest('a') && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) menu.open = false;
-  });
-}
-
 for (const group of document.querySelectorAll('[data-signature-selector]')) {
   const select = document.getElementById(group.dataset.signatureSelector);
   const label = select?.labels[0];

@@ -28,21 +28,40 @@
   <link rel="stylesheet" href="/assets/refonte.css">
   <link rel="stylesheet" href="/assets/ingenierie.css">
   <script src="/assets/theme.js"></script>
-  <script src="/assets/menu.js" defer></script>
+  <script src="/assets/menu.js?v=7" defer></script>
   <link rel="stylesheet" href="/assets/portfolio-v4.css">
 </head>
 <body class="portfolio engineering">
   <a class="rf-skip" href="#contenu">Skip to content</a>
-  <header class="rf-header">
+  <header class="rf-header" data-portfolio-nav>
     <div class="rf-shell rf-header__inner">
       <a class="rf-brand" href="/en/">Raphaël <span>Flipo.</span></a>
-      <nav class="rf-nav rf-nav--desktop" aria-label="Main navigation"><a href="/en/#projets">Projects</a><a href="/en/studio-3d/">Studio 3D</a><a href="/en/ingenierie/">Engineering</a><a href="/cv/en/">Résumé</a></nav>
+      <nav class="rf-nav rf-nav--desktop" aria-label="Main navigation">
+        <a href="/en/projets/">Projects</a>
+        <a href="/en/studio-3d/">3D Studio</a>
+        <a href="/en/#parcours">Career</a>
+        <a href="/cv/en/">CV</a>
+        <a href="/en/#contact">Contact</a>
+        <a class="rf-search-link" href="/en/projets/#projet-recherche" data-search-link>Search</a>
+      </nav>
       <div class="rf-nav-tools">
         <a class="rf-lang" href="/ingenierie/w14/" lang="fr" hreflang="fr" aria-label="Français">FR</a>
         <button class="rf-theme-button" id="theme-toggle" type="button" aria-label="Dark theme" hidden>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+          </svg>
         </button>
-        <details class="rf-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="/en/#projets">Projects</a><a href="/en/studio-3d/">Studio 3D</a><a href="/en/ingenierie/">Engineering</a><a href="/cv/en/">Résumé</a></nav></details>
+        <details class="rf-menu">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile navigation">
+            <a href="/en/projets/">Projects</a>
+            <a href="/en/studio-3d/">3D Studio</a>
+            <a href="/en/#parcours">Career</a>
+            <a href="/cv/en/">CV</a>
+            <a href="/en/#contact">Contact</a>
+            <a class="rf-search-link" href="/en/projets/#projet-recherche" data-search-link>Search</a>
+          </nav>
+        </details>
       </div>
     </div>
   </header>

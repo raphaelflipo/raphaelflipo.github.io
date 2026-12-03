@@ -16,9 +16,9 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/refonte.css">
-  <link rel="stylesheet" href="./comparateur.css?v=3">
+  <link rel="stylesheet" href="./comparateur.css?v=4">
   <script src="/assets/theme.js"></script>
-  <script src="/assets/menu.js?v=5" defer></script>
+  <script src="/assets/menu.js?v=7" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Comparer les Mercedes F1 en 3D">
@@ -28,28 +28,47 @@
   <meta property="og:image:alt" content="Rendu Blender de la Mercedes-AMG W16 n° 63 de trois quarts avant">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="modulepreload" href="/mercedes-comparateur/configuration.js">
-  <script type="module" src="./comparateur.js?v=5"></script>
+  <script type="module" src="./comparateur.js?v=6"></script>
   <link rel="stylesheet" href="/assets/portfolio-v4.css?v=4.1">
   <link rel="stylesheet" href="/assets/signature.css?v=5">
   <script type="module" src="/assets/signature.js?v=4.1"></script>
+  <link rel="stylesheet" href="/assets/commandes-3d.css">
 </head>
 <body>
   <a class="rf-skip" href="#contenu">Aller au contenu</a>
-  <header class="rf-header">
+  <header class="rf-header" data-portfolio-nav>
     <div class="rf-shell rf-header__inner">
       <a class="rf-brand" href="/">Raphaël <span>Flipo.</span></a>
       <nav class="rf-nav rf-nav--desktop" aria-label="Navigation principale">
-        <a href="/#projets">Projets</a><a href="/#competences">Compétences</a><a href="/#parcours">Parcours</a><a href="/cv/">CV</a><a href="/#contact" class="rf-nav__contact">Contact</a><a class="rf-lang" data-language="en" href="/en/mercedes-comparateur/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+        <a href="/projets/">Projets</a>
+        <a href="/studio-3d/">Studio 3D</a>
+        <a href="/#parcours">Parcours</a>
+        <a href="/cv/">CV</a>
+        <a href="/#contact">Contact</a>
+        <a class="rf-search-link" href="/projets/#projet-recherche" data-search-link>Rechercher</a>
       </nav>
-      <details class="rf-menu">
-        <summary>Menu</summary>
-        <nav aria-label="Navigation mobile">
-          <a href="/#projets">Projets</a><a href="/#competences">Compétences</a><a href="/#parcours">Parcours</a><a href="/cv/">CV</a><a href="/#contact">Contact</a><a class="rf-lang" data-language="en" href="/en/mercedes-comparateur/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
-        </nav>
-      </details>
+      <div class="rf-nav-tools">
+        <a class="rf-lang" href="/en/mercedes-comparateur/" lang="en" hreflang="en" aria-label="English">EN</a>
+        <button class="rf-theme-button" id="theme-toggle" type="button" aria-label="Thème sombre" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+          </svg>
+        </button>
+        <details class="rf-menu">
+          <summary>Menu</summary>
+          <nav aria-label="Navigation mobile">
+            <a href="/projets/">Projets</a>
+            <a href="/studio-3d/">Studio 3D</a>
+            <a href="/#parcours">Parcours</a>
+            <a href="/cv/">CV</a>
+            <a href="/#contact">Contact</a>
+            <a class="rf-search-link" href="/projets/#projet-recherche" data-search-link>Rechercher</a>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
-  <main id="contenu" class="rf-shell cmp">
+  <main id="contenu" class="rf-shell cmp" tabindex="-1">
     <section class="cmp-intro" aria-labelledby="titre">
       <nav class="cmp-nav" aria-label="Collection Mercedes">
         <a href="/studio-3d/">← Studio 3D</a>
@@ -96,7 +115,7 @@
           <label>Rendu <select id="cmp-material"><option value="paint">Livrées</option><option value="clay">Gris neutre</option><option value="wire">Filaire</option></select></label>
           <label>Repère <select id="cmp-align"><option value="chassis">Avant du cockpit</option><option value="front">Essieu avant</option><option value="rear">Essieu arrière</option></select></label>
           <label>Éclairage <select id="cmp-light"><option value="graphite">Graphite</option><option value="studio">Studio clair</option></select></label>
-          <label>Qualité <select id="cmp-quality"><option value="auto">Automatique</option><option value="eco">Éco</option></select></label>
+          <label>Qualité <select id="cmp-quality"><option value="auto">Automatique</option><option value="eco">Éco</option><option value="hd">HD</option></select></label>
         </div>
         <div class="cmp-overlay-tools" id="cmp-overlay-tools" hidden>
           <label>Composition <select id="cmp-composite"><option value="mix">Fondu</option><option value="wipe">Balayage</option><option value="independent">Opacités A et B</option></select></label>
@@ -141,7 +160,7 @@
             <p id="cmp-section-explanation">La tranche est une bande de 24 cm centrée sur la position X du repère commun, positive vers l’arrière. Elle montre les maillages existants et laisse les surfaces coupées ouvertes.</p>
           </div>
         </div>
-        <p class="cmp-help" id="cmp-help">Glisse pour pivoter, pince pour zoomer. Au clavier, utilise les flèches et les touches + ou − dans la vue 3D.</p>
+        <p class="cmp-help" id="cmp-help">Les commandes de caméra permettent de pivoter et de zoomer. Au clavier, utilise les flèches et les touches + ou − dans la vue 3D.</p>
       </div>
     </section>
     <section class="cmp-technical" aria-labelledby="cmp-tech-title">

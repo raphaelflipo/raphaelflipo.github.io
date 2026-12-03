@@ -14,7 +14,7 @@
 
     function render() {
       const active = dark();
-      if (color) color.content = active ? '#17251f' : '#f6f8f5';
+      if (color) color.content = active ? '#0f141b' : '#f6f5f1';
       if (!button) return;
       button.setAttribute('aria-pressed', String(active));
       button.title = english

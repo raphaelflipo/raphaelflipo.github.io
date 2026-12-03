@@ -1,5 +1,26 @@
 const attemptsByViewer = new WeakMap();
 
+export const dracoDecoderPath = '/mercedes-w13/draco/1.5.9/';
+
+const lightweightPaths = new Set([
+  '/mercedes-w13/mercedes-w13.glb',
+  '/mercedes-w14/mercedes-w14.glb',
+  '/mercedes-w15/mercedes-w15.glb',
+  '/mercedes-w15/mercedes-w15-63.glb',
+  '/mercedes-w16/mercedes-w16.glb',
+  '/mercedes-w16/mercedes-w16-12.glb'
+]);
+
+export function lightweightModel(source) {
+  const { pathname } = new URL(source, document.baseURI);
+  return lightweightPaths.has(pathname) ? pathname.replace(/\.glb$/, '-mobile.glb') : null;
+}
+
+export function preferLightweightModel() {
+  return matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1024px)').matches ||
+    navigator.connection?.saveData === true;
+}
+
 export async function loadModel(viewer, source, dracoDecoderLocation, cacheSize) {
   if (!customElements.get('model-viewer')) {
     const context = document.createElement('canvas').getContext('webgl2');

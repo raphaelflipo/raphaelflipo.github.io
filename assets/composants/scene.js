@@ -1,6 +1,8 @@
 import * as T from '../../mercedes-comparateur/vendor/three/build/three.module.min.js';
 import { GLTFLoader } from '../../mercedes-comparateur/vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from '../../mercedes-comparateur/vendor/three/examples/jsm/loaders/DRACOLoader.js';
+import { dracoDecoderPath } from '../charger-modele-3d.js?v=3';
+import { createSceneFrames } from '../raf-scene.js';
 
 import {children, triangles} from './familles.js';
 const shift = {
@@ -13,11 +15,12 @@ const shift = {
   tyres:[0,1.25,0], rims:[0,.77,0], brakes:[0,.18,0]
 };
 
-async function splitScene(gltf, map) {
+async function splitScene(gltf, map, geometries, signal) {
   const originals = [];
   gltf.scene.traverse(mesh=>{if(mesh.isMesh) originals.push(mesh);});
   const pieces = [];
   for (const mesh of originals) {
+    signal.throwIfAborted();
     const association = gltf.parser.associations.get(mesh);
     const code = map.meshes[association.meshes][association.primitives ?? 0];
     const original = mesh.geometry;
@@ -27,6 +30,7 @@ async function splitScene(gltf, map) {
     if (typeof code === 'number') parts.set(code, original);
     else {
       const labels = await triangles(code);
+      signal.throwIfAborted();
       if (labels.length * 3 !== indices.count) throw Error('Topology');
       const buckets = new Map();
       labels.forEach((id, face)=>{
@@ -36,6 +40,7 @@ async function splitScene(gltf, map) {
       });
       for (const [id, list] of buckets) {
         const g = new T.BufferGeometry();
+        geometries.add(g);
         for (const [key, attribute] of Object.entries(original.attributes)) g.setAttribute(key, attribute);
         g.setIndex(list);
         parts.set(id,g);
@@ -63,20 +68,23 @@ async function splitScene(gltf, map) {
 }
 
 export async function openScene(host, model, signal, onLoss, onPick, label) {
-  const renderer = new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:false});
-  let observer,frame=0;
+  signal.throwIfAborted();
+  const renderer = new T.WebGLRenderer({antialias:true,alpha:false});
+  let frames, disposed=false;
   const originals=new Set();
+  const geometries=new Set();
   const root = new T.Scene();
   const perspective=new T.PerspectiveCamera(34,1,.025,75);
   const orthographic=new T.OrthographicCamera(-1,1,1,-1,.025,75);
   const halfFov=Math.tan(perspective.fov*Math.PI/360);
   let camera=perspective;
-  const draco = new DRACOLoader().setDecoderPath('/mercedes-w13/draco/').setWorkerLimit(2);
+  const draco = new DRACOLoader().setDecoderPath(dracoDecoderPath).setWorkerLimit(2);
   const lightMaterial = new T.MeshStandardMaterial({color:0x22dcc3,emissive:0x126957,emissiveIntensity:.55,roughness:.56,side:T.DoubleSide});
   const glass = new T.MeshBasicMaterial({color:0xb6cad3,transparent:true,opacity:.13,depthWrite:false,side:T.FrontSide});
   function dispose() {
-    cancelAnimationFrame(frame); observer?.disconnect();draco.dispose();
-    root.traverse(o=>{if(o.isMesh){o.geometry.dispose();}});
+    if(disposed)return;
+    disposed=true;frames?.dispose();draco.dispose();
+    for(const geometry of geometries)geometry.dispose();
     const textures=new Set();
     for(const material of originals){for(const value of Object.values(material)){if(value?.isTexture)textures.add(value);}material.dispose();}
     for(const texture of textures){texture.dispose();texture.source?.data?.close?.();}
@@ -89,11 +97,17 @@ export async function openScene(host, model, signal, onLoss, onPick, label) {
     const [raw,map]=await Promise.all([read(model).then(r=>r.arrayBuffer()),read('/assets/composants/'+stem+'.json').then(r=>r.json())]);
     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),b=>b.toString(16).padStart(2,'0')).join('');
     if(hash!==map.sha256)throw Error('Version GLB');
-    const gltf=await new GLTFLoader().setDRACOLoader(draco).parseAsync(raw,model.slice(0,model.lastIndexOf('/')+1));
-    const pieces=await splitScene(gltf,map);
-    root.add(gltf.scene);
-    for(const p of pieces)originals.add(p.material);
     signal.throwIfAborted();
+    const gltf=await new GLTFLoader().setDRACOLoader(draco).parseAsync(raw,model.slice(0,model.lastIndexOf('/')+1));
+    root.add(gltf.scene);
+    gltf.scene.traverse(mesh=>{
+      if(!mesh.isMesh)return;
+      geometries.add(mesh.geometry);
+      for(const material of [mesh.material].flat())originals.add(material);
+    });
+    const pieces=await splitScene(gltf,map,geometries,signal);
+    signal.throwIfAborted();
+    if(renderer.getContext().isContextLost())throw Error('Contexte WebGL');
     root.background=new T.Color(0x263238);
     root.add(new T.HemisphereLight(0xffffff,0x89959c,2.2));
     for(const [x,y,z,intensity] of [[-4,5,4,3],[4,2,-4,2]]) {
@@ -107,10 +121,7 @@ export async function openScene(host, model, signal, onLoss, onPick, label) {
     const ids=new WeakMap(pieces.map(p=>[p.mesh,p.id]));
     let anchor, anchorMesh;
     const target=new T.Vector3();let yaw=-.85,pitch=.34,radius=6;
-    function draw(){
-      frame=0;const width=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);
-      const current = renderer.getSize(renderSize);
-      if (current.x !== width || current.y !== height) renderer.setSize(width,height,false);
+    function configureCamera(width,height){
       const aspect=width/height;
       if(camera.isOrthographicCamera){
         const halfHeight=radius*halfFov;
@@ -119,7 +130,14 @@ export async function openScene(host, model, signal, onLoss, onPick, label) {
       }else camera.aspect=aspect;
       camera.updateProjectionMatrix();
       camera.position.set(target.x+radius*Math.sin(yaw)*Math.cos(pitch),target.y+radius*Math.sin(pitch),target.z+radius*Math.cos(yaw)*Math.cos(pitch));
-      camera.lookAt(target);renderer.render(root,camera);
+      camera.lookAt(target);
+    }
+    function draw(){
+      const width=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);
+      const current = renderer.getSize(renderSize);
+      if (current.x !== width || current.y !== height) renderer.setSize(width,height,false);
+      configureCamera(width,height);
+      renderer.render(root,camera);
       if(anchor && anchorMesh){
         projector.copy(anchor).applyMatrix4(anchorMesh.matrixWorld).project(camera);
         marker.hidden=Math.abs(projector.x)>1 || Math.abs(projector.y)>1 || Math.abs(projector.z)>1;
@@ -127,11 +145,12 @@ export async function openScene(host, model, signal, onLoss, onPick, label) {
         marker.style.top=Math.max(4,Math.min(90,50*(1-projector.y)))+'%';
       }
     }
-    function redraw(){if(!frame)frame=requestAnimationFrame(draw);}
+    frames=createSceneFrames(host,draw);
+    const redraw=frames.request;
     const limit=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
     const turn=(dx,dy)=>{yaw+=dx;pitch=limit(pitch+dy,-1.52,1.52);redraw();};
     const zoom=f=>{radius=limit(radius*f,.28,28);redraw();};
-    const pointers=new Map(); let initialSpan=0, tap;
+    const pointers=new Map(); let tap;
     function pick(event){
       if(!tap || Math.hypot(event.clientX-tap[0],event.clientY-tap[1])>6)return;
       const r=canvas.getBoundingClientRect();
@@ -139,17 +158,20 @@ export async function openScene(host, model, signal, onLoss, onPick, label) {
       const hits=raycaster.intersectObjects(pieces.filter(p=>p.mesh.visible && p.id!=='context').map(p=>p.mesh),false);
       if(hits.length)onPick(ids.get(hits[0].object));
     }
-    const span=()=>{const [a,b]=[...pointers.values()];return Math.hypot(a[0]-b[0],a[1]-b[1]);};
-    canvas.addEventListener('pointerdown',e=>{tap=pointers.size?null:[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===2)initialSpan=span();},{signal});
+    canvas.addEventListener('pointerdown',e=>{
+      if(e.pointerType==='mouse' && e.button!==0)return;
+      tap=pointers.size?null:[e.clientX,e.clientY];
+      canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);
+    },{signal});
     canvas.addEventListener('pointermove',e=>{
       if(!pointers.has(e.pointerId))return;
       const old=pointers.get(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);
-      if(pointers.size===2){const next=span();if(next>0&&initialSpan>0)zoom(initialSpan/next);initialSpan=next;}
-      else turn((old[0]-e.clientX)*.009,(e.clientY-old[1])*.007);
+      if(pointers.size!==1)return;
+      const dx=old[0]-e.clientX, dy=e.clientY-old[1];
+      if(e.pointerType!=='touch' || Math.abs(dx)>Math.abs(dy))turn(dx*.009,e.pointerType==='touch'?0:dy*.007);
     },{signal});
     canvas.addEventListener('pointerup',pick,{signal});
     for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>pointers.delete(e.pointerId),{signal});
-    observer=new ResizeObserver(redraw);observer.observe(host);
     const all=new T.Box3();for(const p of pieces)all.union(p.bounds);
     function show(id,mode,fit=true){
       const family=new Set([id,...children[id]??[]]), selected=new T.Box3();
@@ -200,18 +222,24 @@ export async function openScene(host, model, signal, onLoss, onPick, label) {
       return [...target.toArray(),yaw,pitch,radius].map(n=>+n.toFixed(4));
     }
     async function photo(){
-      draw();
       const ratio=renderer.getPixelRatio();
-      const width=Math.max(1600, Math.round(host.clientWidth*ratio));
-      const height=Math.round(width*host.clientHeight/host.clientWidth);
+      const screenWidth=Math.max(1,host.clientWidth), screenHeight=Math.max(1,host.clientHeight);
+      const width=Math.max(1600,Math.round(screenWidth*ratio));
+      const height=Math.max(1,Math.round(width*screenHeight/screenWidth));
+      const image=document.createElement('canvas');
+      image.width=width;image.height=height;
+      const paint=image.getContext('2d');
+      if(!paint)return null;
       try{
-        renderer.setPixelRatio(1);renderer.setSize(width,height,false);renderer.render(root,camera);
-        return await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-      }finally{renderer.setPixelRatio(ratio);draw();}
+        renderer.setPixelRatio(1);renderer.setSize(width,height,false);
+        configureCamera(width,height);renderer.render(root,camera);
+        paint.drawImage(canvas,0,0);
+      }finally{renderer.setSize(screenWidth,screenHeight,false);renderer.setPixelRatio(ratio);redraw();}
+      return new Promise(resolve=>image.toBlob(resolve,'image/png'));
     }
     function projection(value){
       camera=value==='ortho'?orthographic:perspective;
-      draw();
+      redraw();
       return camera.type;
     }
     return {show,view,turn,zoom,dispose,photo,projection};

@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three/build/three.module.min.js';
+import { dracoDecoderPath, lightweightModel } from '/assets/charger-modele-3d.js?v=3';
 import { GLTFLoader } from './vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from './vendor/three/examples/jsm/loaders/DRACOLoader.js';
 import { monoplaces, pieces, repereCommun } from '/assets/donnees-mercedes.js?v=2';
@@ -234,7 +235,7 @@ export class Comparateur {
       lights.forEach(light => { light.layers.enable(drsLayer);light.layers.enable(2); });
       return { scene, lights, car: null, orbit: étatInitial() };
     });
-    this.draco = new DRACOLoader().setDecoderPath('/mercedes-w13/draco/').setWorkerLimit(2);
+    this.draco = new DRACOLoader().setDecoderPath(dracoDecoderPath).setWorkerLimit(2);
     this.loader = new GLTFLoader().setDRACOLoader(this.draco);
     this.clay = new THREE.MeshStandardMaterial({
       color: '#9daca9', roughness: .69, metalness: .04, polygonOffset: true, polygonOffsetFactor: 1
@@ -264,25 +265,30 @@ export class Comparateur {
     this.fullPlanes = this.renderer.clippingPlanes;
   }
 
-  async load(ids) {
-    const current = new Map(this.slots.flatMap(slot => slot.car ? [[slot.car.id, slot.car]] : []));
+  async load(ids, light = false) {
+    const sources = ids.map(id => {
+      const standard = monoplaces[id].model;
+      return (light && lightweightModel(standard)) || standard;
+    });
+    const current = new Map(this.slots.flatMap(slot => slot.car ? [[slot.car.source, slot.car]] : []));
     this.loading = true;
-    const results = await Promise.allSettled(ids.map(async id => {
-      const cached = current.get(id);
+    const results = await Promise.allSettled(ids.map(async (id, index) => {
+      const source = sources[index];
+      const cached = current.get(source);
       if (cached) return cached;
-      const {scene,parser} = await this.loader.loadAsync(monoplaces[id].model);
+      const {scene,parser} = await this.loader.loadAsync(source);
       const primitives=[];
       scene.traverse(mesh=>{if(mesh.isMesh)primitives.push([mesh,parser.associations.get(mesh)]);});
       registerDrs(scene);
       const group = new THREE.Group();
       group.add(scene);
-      return { id, group, primitives, decoded:new Map(), markings: marqueurs(scene) };
+      return { id, source, group, primitives, decoded:new Map(), markings: marqueurs(scene) };
     }));
     this.loading = false;
     const failure = results.find(result => result.status === 'rejected');
     if (failure || this.disposed) {
       for (const result of results) {
-        if (result.status === 'fulfilled' && !current.has(result.value.id)) disposeCar(result.value);
+        if (result.status === 'fulfilled' && !current.has(result.value.source)) disposeCar(result.value);
       }
       if (this.disposed) {
         this.draco.dispose();
@@ -291,8 +297,8 @@ export class Comparateur {
       throw failure.reason;
     }
     for (const slot of this.slots) slot.car?.group.removeFromParent();
-    for (const [id, car] of current) {
-      if (!ids.includes(id)) disposeCar(car);
+    for (const [source, car] of current) {
+      if (!sources.includes(source)) disposeCar(car);
     }
     results.forEach(({ value: car }, index) => {
       const slot = this.slots[index];
@@ -503,7 +509,7 @@ export class Comparateur {
       // Le curseur réutilise les couches tant que géométrie, caméra
       // et éclairage sont identiques.
       const stamp = JSON.stringify([
-        this.bufferSize.x, this.bufferSize.y, slotA.car.id, slotB.car.id,
+        this.bufferSize.x, this.bufferSize.y, slotA.car.source, slotB.car.source,
         poses[0], poses[1].point, this.align, this.mode, this.material, this.light, this.quality, this.section, this.isolateDrs, this.family
       ]);
       if (this.targetStamp !== stamp) {

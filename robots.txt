@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://raphaelflipo.github.io/sitemap.xml
+Sitemap: https://raphaelflipo.github.io/la-boussole/sitemap.xml
