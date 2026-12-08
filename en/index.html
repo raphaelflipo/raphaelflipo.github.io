@@ -34,7 +34,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <script src="/assets/menu.js?v=7" defer></script>
   <link rel="stylesheet" href="/assets/signature.css?v=5">
-  <link rel="stylesheet" href="/assets/accueil.css?v=6">
+  <link rel="stylesheet" href="/assets/accueil.css?v=7">
   <script type="module" src="/assets/signature.js?v=5"></script>
 </head>
 <body class="portfolio home">
@@ -80,7 +80,7 @@
         <p class="home-intro__role">Sales, software and 3D modelling</p>
       </div>
       <figure class="home-portrait">
-        <img src="/img/portrait.webp" srcset="/img/portrait-160.webp 160w, /img/portrait-256.webp 256w, /img/portrait.webp 605w" sizes="(max-width: 580px) 72px, (orientation: landscape) and (max-height: 520px) 48svh, (max-width: 900px) 30vw, 320px" width="605" height="807" alt="Raphaël Flipo" itemprop="image">
+        <img src="/img/portrait.webp" srcset="/img/portrait-160.webp 160w, /img/portrait-256.webp 256w, /img/portrait.webp 605w" sizes="(max-width: 580px) 72px, (orientation: landscape) and (max-height: 520px) 48svh, (max-width: 900px) 30vw, 320px" width="605" height="807" alt="Raphaël Flipo" fetchpriority="high" itemprop="image">
       </figure>
       <div class="home-intro__description">
         <meta itemprop="jobTitle" content="Sales and Marketing Assistant">
@@ -102,11 +102,12 @@
       </div>
       <ul class="home-cases" id="titre-applications" role="list">
         <li>
-          <article class="home-case home-case--la-boussole">
+          <article class="home-case home-case--la-boussole home-case--featured">
             <div class="home-case__visual">
               <img src="/img/boussole-apercu.webp" alt="La Boussole showing a carpool trip and available seats" width="1200" height="575" loading="lazy" decoding="async">
             </div>
             <div class="home-case__description">
+              <p class="home-case__eyebrow">Carpooling application</p>
               <h3><a href="/en/projets/la-boussole/">La Boussole<span aria-hidden="true">↗</span></a></h3>
               <p>For a scout weekend, families and drivers need the same seat count. The demo shows what changes when a family books or cancels.</p>
               <a class="home-case__action" href="/la-boussole/en/demo.html">Try the fictional demo</a>
@@ -119,6 +120,7 @@
               <img src="/img/jarvis-apercu.webp" alt="The Jarvis home screen on Mac" width="1200" height="750" loading="lazy" decoding="async">
             </div>
             <div class="home-case__description">
+              <p class="home-case__eyebrow">On-device software</p>
               <h3><a href="/en/projets/jarvis/">Jarvis<span aria-hidden="true">↗</span></a></h3>
               <p>Jarvis runs on the device. I tested a resumed model download and a second reply after disconnecting from the internet.</p>
               <a class="home-case__action" href="/jarvis/app/?lang=en">Open Jarvis Local</a>
@@ -131,6 +133,7 @@
               <img src="/mercedes-w16/studio-800.webp" alt="Blender render of the Mercedes W16 in its Melbourne 2025 configuration" width="800" height="450" loading="lazy" decoding="async">
             </div>
             <div class="home-case__description">
+              <p class="home-case__eyebrow">3D modelling</p>
               <h3><a href="/en/projets/mercedes/">Mercedes W13–W16<span aria-hidden="true">↗</span></a></h3>
               <p>I modelled four generations of F1 cars in Blender. The comparator aligns the views to make differences in shape easier to see.</p>
               <a class="home-case__action" href="/en/studio-3d/">Visit the 3D studio</a>
