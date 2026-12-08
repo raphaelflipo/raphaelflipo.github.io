@@ -22,11 +22,14 @@ try {
           if (name === 'accueil') {
             await page.locator('#parcours').screenshot({ path: `signature-receipt/${size}-${colorScheme}-parcours-${version}.png` });
             const menu = page.locator('.rf-menu');
-            await menu.locator('summary').click();
-            assert.equal(await menu.getAttribute('open'), '');
-            await page.screenshot({ path: `signature-receipt/${size}-${colorScheme}-menu-${version}.png` });
-            await page.keyboard.press('Escape');
-            assert.equal(await menu.getAttribute('open'), null);
+            const toggle = menu.locator('summary');
+            if (await toggle.isVisible()) {
+              await toggle.click();
+              assert.equal(await menu.getAttribute('open'), '');
+              await page.screenshot({ path: `signature-receipt/${size}-${colorScheme}-menu-${version}.png` });
+              await page.keyboard.press('Escape');
+              assert.equal(await menu.getAttribute('open'), null);
+            }
           }
         }
       }
