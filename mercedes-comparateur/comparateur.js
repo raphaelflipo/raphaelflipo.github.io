@@ -600,7 +600,7 @@ const fullscreen = createFullscreen(panel, fullScreen, {
   update: requestDraw
 });
 
-new ResizeObserver(renderLayout).observe(stage);
+new ResizeObserver(() => requestAnimationFrame(renderLayout)).observe(stage);
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => {
     stageVisible = entry.isIntersecting;
