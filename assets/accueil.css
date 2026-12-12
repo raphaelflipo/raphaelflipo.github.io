@@ -190,7 +190,8 @@
 }
 
 .rf-shortcut-button:hover { background: var(--rf-soft); }
-.rf-shortcut-button[hidden] { display: none; }
+/* Place réservée : le script révèle ce bouton après le premier rendu. */
+.rf-shortcut-button[hidden] { display: inline-flex; visibility: hidden; }
 .rf-shortcut-button kbd { color: var(--rf-muted); font: inherit; font-size: .78rem; }
 
 .home-cases {
