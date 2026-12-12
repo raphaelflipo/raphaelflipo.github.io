@@ -1,4 +1,7 @@
 @font-face{font-family:Geist;src:url('../fonts/geist-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
+/* Arial ajustée aux métriques de Geist : le texte ne bouge pas quand la police arrive. */
+@font-face{font-family:"Geist Fallback";font-weight:100 599;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:103.8%;ascent-override:96.8%;descent-override:28.4%;line-gap-override:0%}
+@font-face{font-family:"Geist Fallback";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:102.8%;ascent-override:97.8%;descent-override:28.7%;line-gap-override:0%}
 @font-face{font-family:GeistMono;src:url('../fonts/geist-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
 
 :root{--bg:#f7f7f2;--surface:#fff;--ink:#172c23;--muted:#58655c;--green:#386840;--grass:#b9e985;--line:#d9ded5;--wash:#edf0e7;--header:rgba(247,247,242,.96);--radius:8px;color-scheme:light}
@@ -7,7 +10,7 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:105px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Geist,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Geist,"Geist Fallback",system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
 body.dialog-open{overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
