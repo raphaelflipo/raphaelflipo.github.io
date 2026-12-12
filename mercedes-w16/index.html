@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'sha256-yhlpZVZMy2vXExwTGihUWVSrOxyhMuvj+Ygg7pyBWek='; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#163c2a">
-  <meta name="description" content="Observe la Mercedes-AMG W16 de Melbourne 2025 en 3D. Compare les pontons, les prises d’air et la suspension à la W15, avec les livrées Russell et Antonelli.">
+  <meta name="description" content="Observez la Mercedes-AMG W16 de Melbourne 2025 en 3D. Comparez les pontons, les prises d’air et la suspension à la W15, avec les livrées Russell et Antonelli.">
   <meta name="author" content="Raphaël Flipo">
   <title>Mercedes-AMG W16 en 3D | Raphaël Flipo</title>
   <link rel="canonical" href="https://raphaelflipo.github.io/mercedes-w16/">
@@ -17,7 +17,7 @@
   <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/refonte.css">
   <link rel="stylesheet" href="/mercedes-w13/w13.css">
-  <link rel="stylesheet" href="/assets/monoplaces.css?v=3">
+  <link rel="stylesheet" href="/assets/monoplaces.css?v=4">
   <link rel="stylesheet" href="/assets/photo-3d.css">
   <link rel="stylesheet" href="/assets/collection-mercedes.css">
   <script src="/assets/theme.js"></script>
@@ -26,7 +26,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Raphaël Flipo">
   <meta property="og:title" content="Mercedes-AMG W16 en 3D | Raphaël Flipo">
-  <meta property="og:description" content="Deux livrées Mercedes-AMG W16 à Melbourne. Inspecte le modèle 3D de Russell et Antonelli et compare sa géométrie à la W15.">
+  <meta property="og:description" content="Deux livrées Mercedes-AMG W16 à Melbourne. Inspectez le modèle 3D de Russell et Antonelli et comparez sa géométrie à la W15.">
   <meta property="og:url" content="https://raphaelflipo.github.io/mercedes-w16/">
   <meta property="og:image" content="https://raphaelflipo.github.io/mercedes-w16/studio.webp">
   <meta property="og:image:alt" content="Rendu Blender de la Mercedes-AMG W16 n° 63 de trois quarts avant">
@@ -51,7 +51,7 @@
         <a class="rf-search-link" href="/projets/#projet-recherche" data-search-link>Rechercher</a>
       </nav>
       <div class="rf-nav-tools">
-        <a class="rf-lang" href="/en/mercedes-w16/" lang="en" hreflang="en" aria-label="English">EN</a>
+        <a class="rf-lang" href="/en/mercedes-w16/" lang="en" hreflang="en" aria-label="EN, English">EN</a>
         <button class="rf-theme-button" id="theme-toggle" type="button" aria-label="Thème sombre" hidden>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
             <circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
@@ -97,7 +97,7 @@
         </div>
         <div class="w13-stage">
           <img class="w13-poster" src="./studio.webp" srcset="./studio-800.webp 800w, ./studio.webp 1920w" sizes="(max-width: 900px) 100vw, (max-width: 1320px) 94vw, 1240px" alt="Mercedes-AMG W16 argent, carbone et turquoise, vue de trois quarts avant dans Blender" width="1920" height="1080" fetchpriority="high">
-          <model-viewer id="car-model" aria-describedby="car-status" alt="W16 de George Russell à Melbourne. Utilise les flèches du clavier pour pivoter."
+          <model-viewer id="car-model" aria-describedby="car-status" alt="W16 de George Russell à Melbourne. Utilisez les flèches du clavier pour pivoter."
             camera-controls touch-action="pan-y" disable-pan interaction-prompt="none"
             camera-target="-0.15m 0.48m 0m" camera-orbit="-47deg 69deg 7.8m"
             min-camera-orbit="auto 1deg 0.8m" max-camera-orbit="auto 179deg 30m"
@@ -132,9 +132,9 @@
               </fieldset>
               <a class="collection-compare w16-wire-link" href="/mercedes-comparateur/?gauche=w15&amp;droite=w16&amp;matiere=wire">Comparer en filaire <span aria-hidden="true">↗</span></a>
               <div class="w13-angles" role="group" aria-label="Détails de la W16">
-                <button type="button" data-view="sidepod" data-target="0.25m 0.45m 0.52m" data-orbit="-33deg 74deg 2.75m" data-observation="Suis le creux entre le flanc du ponton et le bord du plancher. Ce passage s’étend vers l’arrière.">Creusement du ponton</button>
+                <button type="button" data-view="sidepod" data-target="0.25m 0.45m 0.52m" data-orbit="-33deg 74deg 2.75m" data-observation="Suivez le creux entre le flanc du ponton et le bord du plancher. Ce passage s’étend vers l’arrière.">Creusement du ponton</button>
                 <button type="button" data-view="inlets" data-target="-0.41m 0.53m 0.40m" data-orbit="-66deg 71deg 2.65m" data-observation="L’ouverture horizontale se trouve sous la lèvre du ponton. L’ouverture verticale longe le châssis.">Entrées d’air</button>
-                <button type="button" data-view="suspension" data-target="-1.52m 0.37m 0.39m" data-orbit="-47deg 63deg 2.70m" data-observation="Repère la fine biellette de direction derrière la roue avant. Son ancrage intérieur est abaissé par rapport à celui de la W15.">Suspension avant</button>
+                <button type="button" data-view="suspension" data-target="-1.52m 0.37m 0.39m" data-orbit="-47deg 63deg 2.70m" data-observation="Repérez la fine biellette de direction derrière la roue avant. Son ancrage intérieur est abaissé par rapport à celui de la W15.">Suspension avant</button>
                 <button type="button" data-view="rear-suspension" data-target="1.48m 0.40m 0.40m" data-orbit="46deg 49deg 2.55m" data-observation="Le poussoir arrière monte depuis la roue vers le capot de la boîte. La W15 emploie déjà ce principe à l’arrière.">Poussoir arrière</button>
                 <button type="button" data-view="front-wing" data-target="-2.65m 0.19m 0m" data-orbit="-62deg 55deg 2.85m" data-observation="Au centre de l’aileron, le nez rejoint le plan principal. La fente continue de chaque côté de ce raccord.">Nez et aileron avant</button>
                 <button type="button" data-view="cockpit" data-target="-0.22m 0.58m 0m" data-orbit="30deg 32deg 1.9m" data-observation="L’anneau du Halo entoure l’ouverture du cockpit. L’entrée d’air moteur se situe au-dessus et en arrière.">Habitacle</button>
@@ -211,7 +211,7 @@
         </figure>
         <figure>
           <a href="./suspension.webp" aria-label="Agrandir la suspension avant"><img src="./suspension.webp" alt="Bras du train avant de la Mercedes W16 entre le châssis et la roue" width="1440" height="810" loading="lazy" decoding="async"></a>
-          <figcaption><strong>Suspension avant</strong><span>Observe la biellette de direction et son point d’ancrage rapporté plus bas par Mercedes dans son dossier FIA.</span></figcaption>
+          <figcaption><strong>Suspension avant</strong><span>Observez la biellette de direction et son point d’ancrage rapporté plus bas par Mercedes dans son dossier FIA.</span></figcaption>
         </figure>
         <figure>
           <a href="./arriere.webp" aria-label="Agrandir la vue arrière"><img src="./arriere.webp" alt="Train arrière, aileron et diffuseur de la Mercedes W16" width="1440" height="810" loading="lazy" decoding="async"></a>
@@ -220,13 +220,14 @@
       </div>
 
       <div class="mercedes-next">
-        <div><h3>Comparer sans les livrées</h3><p>Aligne la W15 et la W16 sur un essieu ou sur le repère du cockpit, puis examine leurs silhouettes et leurs composants au même grossissement.</p></div>
+        <div><h3>Comparer sans les livrées</h3><p>Alignez la W15 et la W16 sur un essieu ou sur le repère du cockpit, puis examinez leurs silhouettes et leurs composants au même grossissement.</p></div>
         <a class="rf-btn" href="/mercedes-comparateur/?gauche=w15&amp;droite=w16&amp;matiere=clay">Comparer la W15 et la W16</a>
       </div>
       <div class="car-reference">
         <p>Reconstitution à partir de photographies et de documents publics. Les distances affichées par le comparateur sont mesurées entre les deux modèles 3D. Les formes internes des conduits et les surfaces cachées du plancher restent estimées. Le DRS de la visionneuse illustre l’articulation du volet.</p>
       </div>
     </section>
+    <p class="rf-legal-note">Projet personnel non officiel, sans lien avec Mercedes-AMG PETRONAS F1 Team, Formula 1 ou la FIA. Les marques et logos appartiennent à leurs titulaires.</p>
   </main>
   <footer class="rf-footer">
     <div class="rf-shell rf-footer__inner"><span>© 2026 Raphaël Flipo</span><a href="/#contact">Me contacter</a></div>

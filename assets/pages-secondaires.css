@@ -88,3 +88,16 @@
 }
 .cv-document h2[id] { scroll-margin-block-start: 76px; }
 @media print { .rf-cv-index { display: none; } }
+
+/* Retours à la ligne indépendants de la police affichée : rien ne bouge au chargement. */
+@media (min-width: 861px) {
+  .cv-page .rf-cv-index { flex-wrap: nowrap; justify-content: space-between; column-gap: .6rem; }
+  .cv-page .rf-cv-index a { white-space: nowrap; }
+}
+@media (max-width: 860px) {
+  .cv-page .rf-cv-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+}
+@media (min-width: 701px) and (max-width: 860px) {
+  .cv-page .cv-contact { column-gap: 9px; }
+}
+.cv-toolbar .language-switch a { display: inline-flex; align-items: center; }

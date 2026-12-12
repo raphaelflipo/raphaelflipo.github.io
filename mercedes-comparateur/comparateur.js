@@ -8,7 +8,7 @@ const english = document.documentElement.lang === 'en';
 const englishAnnotations = english ? await import('/assets/annotations-mercedes-en.js').catch(() => null) : null;
 const copyFor = (fr, en) => english ? en : fr;
 const helpText = copyFor(
-  'Les commandes de caméra permettent de pivoter et de zoomer. Au clavier, utilise les flèches et les touches + ou − dans la vue 3D.',
+  'Les commandes de caméra permettent de pivoter et de zoomer. Au clavier, utilisez les flèches et les touches + ou − dans la vue 3D.',
   'Use the camera controls to rotate and zoom. With the 3D view focused, use the arrow keys and + or −.'
 );
 
@@ -243,7 +243,7 @@ async function showPair(giveFocus = false) {
       updatePicks();
     }
     fail(copyFor(
-      'La 3D est indisponible. Réessaie le chargement ou ouvre les galeries des monoplaces.',
+      'La 3D est indisponible. Réessayez le chargement ou ouvrez les galeries des monoplaces.',
       'The 3D view is unavailable. Try again or open the cars’ render galleries.'
     ));
   } finally {
@@ -279,7 +279,7 @@ function updateMode(mode) {
       'Turquoise shows the area unique to A, ochre the area unique to B, and grey the shared projected surface.'
     ),
     depth: copyFor(
-      'Tourne les deux modèles ensemble pour observer les écarts sous plusieurs angles.',
+      'Tournez les deux modèles ensemble pour observer les écarts sous plusieurs angles.',
       'Rotate both models together to see how the differences change with the viewing angle.'
     )
   };
@@ -600,7 +600,7 @@ const fullscreen = createFullscreen(panel, fullScreen, {
   update: requestDraw
 });
 
-new ResizeObserver(renderLayout).observe(stage);
+new ResizeObserver(() => requestAnimationFrame(renderLayout)).observe(stage);
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => {
     stageVisible = entry.isIntersecting;
@@ -611,7 +611,7 @@ document.addEventListener('visibilitychange', requestDraw);
 canvas.addEventListener('webglcontextlost', event => {
   event.preventDefault();
   fail(copyFor(
-    'Le navigateur a interrompu la 3D. Réessaie pour restaurer les deux modèles.',
+    'Le navigateur a interrompu la 3D. Réessayez pour restaurer les deux modèles.',
     'The browser interrupted the 3D view. Try again to restore both models.'
   ));
 });
