@@ -101,3 +101,5 @@
   .cv-page .cv-contact { column-gap: 9px; }
 }
 .cv-toolbar .language-switch a { display: inline-flex; align-items: center; }
+/* Place réservée : le script révèle « Imprimer » après le premier rendu. */
+.cv-toolbar .btn[data-print][hidden] { display: inline-flex !important; visibility: hidden; }
