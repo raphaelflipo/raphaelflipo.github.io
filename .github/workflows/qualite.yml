@@ -28,6 +28,11 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/audit.mjs
+      - name: Vérifier que les pages générées sont à jour
+        run: |
+          node scripts/generer-ingenierie.mjs
+          python3 scripts/generer-index-recherche.py
+          git diff --exit-code
       - run: node scripts/composants-verification.mjs
   visuel:
     runs-on: ubuntu-24.04

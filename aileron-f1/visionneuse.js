@@ -36,7 +36,7 @@ viewer.addEventListener('load', () => {
   container.classList.add('rf-wing-viewer--ready');
   button.textContent = copyFor('Recentrer la vue', 'Reset view');
   status.textContent = copyFor(
-    'Fais glisser pour pivoter ou utilise les flèches du clavier. Utilise la molette ou pince l’écran pour zoomer.',
+    'Faites glisser pour pivoter ou utilisez les flèches du clavier. Utilisez la molette ou pincez l’écran pour zoomer.',
     'Drag or use the arrow keys to rotate. Scroll or pinch to zoom.'
   );
 });

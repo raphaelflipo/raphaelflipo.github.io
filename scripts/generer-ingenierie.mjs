@@ -45,14 +45,16 @@ function page({ lang, route, title, description, body, artwork = '' }) {
   const alternate = text(lang, 'en_GB', 'fr_FR');
   const opposite = text(lang, 'en', 'fr');
   const switchPath = localePath(opposite) + route;
-  const studio = base + '/studio-3d/';
   const label = text(lang, 'Ingénierie', 'Engineering');
-  const navigation = [
-    [base + '/#projets', text(lang, 'Projets', 'Projects')],
-    [studio, 'Studio 3D'],
-    [basePath(lang), label],
-    [text(lang, '/cv/', '/cv/en/'), text(lang, 'CV', 'Résumé')],
-  ].map(([url, label]) => `<a href="${escapeHtml(url)}"${url === base + route ? ' aria-current="page"' : ''}>${escapeHtml(label)}</a>`).join('');
+  const links = indent => [
+    [base + '/projets/', text(lang, 'Projets', 'Projects')],
+    [base + '/studio-3d/', text(lang, 'Studio 3D', '3D Studio')],
+    [base + '/#parcours', text(lang, 'Parcours', 'Career')],
+    [text(lang, '/cv/', '/cv/en/'), text(lang, 'CV', 'CV')],
+    [base + '/#contact', 'Contact'],
+  ].map(([url, name]) => `${indent}<a href="${url}">${name}</a>`).concat(
+    `${indent}<a class="rf-search-link" href="${base}/projets/#projet-recherche" data-search-link>${text(lang, 'Rechercher', 'Search')}</a>`
+  ).join('\n');
   const alt = text(lang, 'Rendu Blender d’une Mercedes de course', 'Blender render of a Mercedes race car');
   return `<!doctype html>
 <html lang="${lang}">
@@ -84,27 +86,37 @@ function page({ lang, route, title, description, body, artwork = '' }) {
   <link rel="stylesheet" href="/assets/refonte.css">
   <link rel="stylesheet" href="/assets/ingenierie.css">
   <script src="/assets/theme.js"></script>
-  <script src="/assets/menu.js" defer></script>
+  <script src="/assets/menu.js?v=7" defer></script>
+  <link rel="stylesheet" href="/assets/portfolio-v4.css">
 </head>
 <body class="portfolio engineering">
   <a class="rf-skip" href="#contenu">${text(lang, 'Aller au contenu', 'Skip to content')}</a>
-  <header class="rf-header">
+  <header class="rf-header" data-portfolio-nav>
     <div class="rf-shell rf-header__inner">
       <a class="rf-brand" href="${base}/">Raphaël <span>Flipo.</span></a>
-      <nav class="rf-nav rf-nav--desktop" aria-label="${text(lang, 'Navigation principale', 'Main navigation')}">${navigation}</nav>
+      <nav class="rf-nav rf-nav--desktop" aria-label="${text(lang, 'Navigation principale', 'Main navigation')}">
+${links('        ')}
+      </nav>
       <div class="rf-nav-tools">
         <a class="rf-lang" href="${switchPath}" lang="${opposite}" hreflang="${opposite}" aria-label="${text(lang, 'EN, English', 'FR, Français')}">${titleCase(opposite)}</a>
         <button class="rf-theme-button" id="theme-toggle" type="button" aria-label="${text(lang, 'Thème sombre', 'Dark theme')}" hidden>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+          </svg>
         </button>
-        <details class="rf-menu"><summary>Menu</summary><nav aria-label="${text(lang, 'Navigation mobile', 'Mobile navigation')}">${navigation}</nav></details>
+        <details class="rf-menu">
+          <summary>Menu</summary>
+          <nav aria-label="${text(lang, 'Navigation mobile', 'Mobile navigation')}">
+${links('            ')}
+          </nav>
+        </details>
       </div>
     </div>
   </header>
   <main class="rf-shell eng-main" id="contenu" tabindex="-1">
 ${body}
   </main>
-  <footer class="rf-footer"><div class="rf-shell rf-footer__inner"><span>${text(lang, 'Collection indépendante de Raphaël Flipo', 'Independent collection by Raphaël Flipo')}</span><a href="${base}/confidentialite/">${text(lang, 'Confidentialité', 'Privacy')}</a></div></footer>
+  <footer class="rf-footer"><div class="rf-shell rf-footer__inner"><span>${text(lang, 'Projet personnel non officiel de Raphaël Flipo, sans lien avec Mercedes-AMG PETRONAS F1 Team, Formula 1 ou la FIA', 'Unofficial personal project by Raphaël Flipo, not affiliated with the Mercedes-AMG PETRONAS F1 Team, Formula 1 or the FIA')}</span><a href="${base}/confidentialite/">${text(lang, 'Confidentialité', 'Privacy')}</a></div></footer>
 </body>
 </html>
 `;
@@ -180,7 +192,7 @@ function carPage(lang, id, model) {
       ${note(lang, 'Les vues et animations expliquent les formes et les principes. Les performances et les géométries internes des voitures de course restent hors de cette reconstitution.', 'Views and animations illustrate shapes and principles. Actual race-car performance and internal geometry remain outside this reconstruction.')}
       <p><a class="rf-link" href="${root}#comparaison">${text(lang, 'Comparer les évolutions', 'Compare the design changes')}</a></p>
     </section>`;
-  return page({ lang, route: '/ingenierie/' + id + '/', title, description: local(lang, model.introduction), artwork: model.image, body });
+  return page({ lang, route: '/ingenierie/' + id + '/', title, description: local(lang, model.description), artwork: model.image, body });
 }
 
 function floorDiagram(lang) {
@@ -268,7 +280,7 @@ function glossaryPage(lang) {
       <dl class="eng-glossary">${words}</dl>
       ${refs(lang, ['lift', 'drag', 'reynolds', 'ground', 'suspensions'])}
     </section>`;
-  return page({ lang, route: '/ingenierie/glossaire/', title, description, body });
+  return page({ lang, route: '/ingenierie/glossaire/', title, description, artwork: monoplaces.w16.image, body });
 }
 
 function save(lang, route, content) {
