@@ -17,18 +17,18 @@ const note = ([source, credit], text) => ({ text, source, credit });
 export const annotations = {
   w13: {
     nose: note(wing22, 'Sur la version de Bahreïn, les profils centraux remontent au contact de la pointe du nez.'),
-    frontWing: note(wing22, 'Le volet supérieur a changé de bord de fuite entre les essais de Barcelone et ceux de Bahreïn. Sélectionne la vue de face pour lire ses courbes près du pneu.'),
+    frontWing: note(wing22, 'Le volet supérieur a changé de bord de fuite entre les essais de Barcelone et ceux de Bahreïn. Sélectionnez la vue de face pour lire ses courbes près du pneu.'),
     frontSuspension: note(gp22, 'Les triangles rejoignent le porte-moyeu à l’intérieur de la roue avant. Les photos des stands permettent de situer l’ensemble de freinage.'),
     sidepods: note(pod22, 'La carrosserie se resserre fortement de chaque côté du cockpit. Le carénage de la structure d’impact déborde largement du ponton.'),
     inlets: note(pod22, 'Les entrées de radiateur se lisent comme des fentes triangulaires presque verticales.'),
     floor: note(gp22, 'Pour la course, Mercedes présente un nouveau plancher avec un bord central relevé et des cloisons d’entrée révisées.'),
     engineCover: note(test22, 'Les prises de vue arrière montrent la sortie de refroidissement et les panneaux à ouïes sur le capot et les pontons.'),
     diffuser: note(gp22, 'L’extrémité des tunnels s’ouvre derrière le train arrière. Les sections intérieures du modèle sont estimées.'),
-    rearSuspension: note(gp22, 'Depuis trois quarts arrière, suis les bras qui relient le porte-moyeu à la transmission.'),
+    rearSuspension: note(gp22, 'Depuis trois quarts arrière, suivez les bras qui relient le porte-moyeu à la transmission.'),
     rearWing: note(race22, 'Le volet supérieur s’étend entre les deux dérives. Une vue arrière permet de comparer sa silhouette à celle des versions suivantes.')
   },
   w14: {
-    nose: note(gp23, 'Observe le raccord de la pointe avec les profils de l’aileron. La photographie de la voiture dans les stands donne un repère de hauteur.'),
+    nose: note(gp23, 'Observez le raccord de la pointe avec les profils de l’aileron. La photographie de la voiture dans les stands donne un repère de hauteur.'),
     frontWing: note(gp23, 'La vue de face aide à comparer la courbure des profils et la façon dont leurs extrémités rejoignent les dérives.'),
     frontSuspension: note(front23, 'À Monaco, l’ancrage intérieur du bras avant du triangle supérieur remonte sur le châssis.'),
     sidepods: note(gp23, 'Mercedes élargit les pontons et adopte une rampe qui descend vers le train arrière.'),
@@ -43,7 +43,7 @@ export const annotations = {
     nose: note(fia24, 'Le profil le plus avancé de l’aileron passe sous la pointe en laissant un espace visible.'),
     frontWing: note(gp24, 'Une bande de carbone très étroite relie la partie intérieure du volet supérieur au nez. La partie externe conserve un profil plus profond.'),
     frontSuspension: note(tech24, 'Des triangles en composite et un poussoir transmettent les mouvements de la roue avant aux ressorts et aux amortisseurs.'),
-    sidepods: note(fia24, 'Le volume s’élargit autour de la prise de refroidissement et se resserre à son pied. Observe le passage sous le ponton en trois quarts.'),
+    sidepods: note(fia24, 'Le volume s’élargit autour de la prise de refroidissement et se resserre à son pied. Observez le passage sous le ponton en trois quarts.'),
     inlets: note(fia24, 'Mercedes déclare une prise d’air triangulaire pour la première course de 2024.'),
     floor: note(fia24, 'Les cloisons d’entrée et les profils de tunnel évoluent. La coupe intérieure visible dans le modèle demeure une reconstruction.'),
     engineCover: note(fia24, 'L’épaulement entre le sommet du capot et son flanc présente un raccord plus doux.'),
@@ -52,13 +52,13 @@ export const annotations = {
     rearWing: note(fia24, 'À Bahreïn, la découpe à l’extrémité du volet est agrandie et son profil revu.')
   },
   w16: {
-    nose: note(f125, 'À la présentation de la W16, la pointe descend jusqu’au profil principal. Compare l’espace vertical sous le museau avec celui de la W15.'),
+    nose: note(f125, 'À la présentation de la W16, la pointe descend jusqu’au profil principal. Comparez l’espace vertical sous le museau avec celui de la W15.'),
     frontWing: note(f125, 'La jonction centrale revue modifie le passage entre le premier profil et le dessous du nez. Les passages entre volets se lisent mieux de face.'),
     frontSuspension: note(fia25, 'Mercedes déclare une biellette arrière abaissée dans son dossier de Melbourne. Le train avant conserve un poussoir.'),
     sidepods: note(fia25, 'Le dégagement sous le ponton se prolonge. Laisse la lumière raser le flanc depuis trois quarts avant pour suivre le canal.'),
-    inlets: note(fia25, 'La W16 combine une ouverture verticale près du châssis et une entrée horizontale sous la lèvre. Regarde les deux conduits de trois quarts avant.'),
+    inlets: note(fia25, 'La W16 combine une ouverture verticale près du châssis et une entrée horizontale sous la lèvre. Regardez les deux conduits de trois quarts avant.'),
     floor: note(fia25, 'Mercedes revoit la cambrure des cloisons et le profil des tunnels. Les vues publiques renseignent surtout les surfaces extérieures.'),
-    engineCover: note(fia25, 'Observe où le flanc rejoint le capot au-dessus du canal latéral, puis sa convergence à l’approche du train arrière.'),
+    engineCover: note(fia25, 'Observez où le flanc rejoint le capot au-dessus du canal latéral, puis sa convergence à l’approche du train arrière.'),
     diffuser: note(fia25, 'Le plancher alimente le diffuseur. À Melbourne, Mercedes reprofile aussi les deux éléments de l’aileron inférieur.'),
     rearSuspension: note(tech25, 'Le train arrière conserve des poussoirs. La vue de trois quarts permet d’en lire les carénages autour du porte-moyeu.'),
     rearWing: note(fia25, 'Mercedes retouche les profils de l’aileron arrière, en particulier l’écoulement près de leurs extrémités.')

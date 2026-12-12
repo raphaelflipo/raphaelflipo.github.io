@@ -46,7 +46,7 @@ function applyDriver() {
   poster.alt = english ? `Blender render of the Mercedes-AMG W16 · ${driver} · Front three-quarter view`
     : `Rendu Blender de la Mercedes-AMG W16 · ${driver} · Trois quarts avant`;
   viewer.alt = english ? `Mercedes-AMG W16 · ${driver} · Use the arrow keys to rotate.`
-    : `Mercedes-AMG W16 · ${driver} · Utilise les flèches du clavier pour pivoter.`;
+    : `Mercedes-AMG W16 · ${driver} · Utilisez les flèches du clavier pour pivoter.`;
   status.textContent = english ? `Blender render of the W16 no. ${option.value}.`
     : `Rendu de la W16 n° ${option.value} réalisé dans Blender.`;
 }
