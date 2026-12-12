@@ -66,7 +66,8 @@ try {
   assert(await page.locator('[data-family="flaps"] details[open]').isVisible());
   await page.locator('.rf-lang').click();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
-  assert.equal(await page.locator('#part').inputValue(),'flaps');
+  // Le module de la page restaure la sélection après le chargement du document.
+  await page.waitForFunction(() => document.querySelector('#part').value === 'flaps');
   assert.equal(await page.locator('#stage canvas').count(),0);
   await page.goto(origin + '/statut/');
   await page.getByRole('button', { name: 'Vérifier maintenant' }).click();
