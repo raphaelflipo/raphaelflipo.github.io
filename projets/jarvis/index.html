@@ -67,22 +67,20 @@
   <main id="contenu" class="rf-shell rf-detail" tabindex="-1">
     <div class="rf-detail__intro"><h1>Jarvis</h1><p class="rf-detail__lead">Utiliser un assistant conversationnel sur son appareil, sans ouvrir de compte.</p></div>
     <figure class="rf-case-image"><img src="/img/jarvis-apercu.webp" alt="" width="1800" height="1125"></figure>
-    <dl class="rf-case-study">
-      <div><dt>Contexte</dt><dd>Jarvis est un projet personnel d’assistant conversationnel.</dd></div>
-      <div><dt>Problème</dt><dd>Un modèle local doit tenir compte du stockage, de la mémoire disponible et du temps de premier chargement.</dd></div>
-      <div><dt>Objectif</dt><dd>Donner accès à une interface utilisable sur plusieurs appareils et à des informations de compatibilité précises.</dd></div>
-      <div><dt>Méthode</dt><dd>Séparer la vitrine, l’application web et les éditions natives. Tester les parcours disponibles sur chaque plateforme.</dd></div>
-      <div><dt>Mon rôle</dt><dd>Développer l’application et organiser les versions mises à disposition.</dd></div>
-      <div><dt>Outils</dt><dd>Swift, Python et MLX pour l’édition Mac. WebAssembly et JavaScript pour le navigateur.</dd></div>
-      <div><dt>Solution</dt><dd>Une édition web et des versions candidates pour macOS, Windows et Android.</dd></div>
-      <div><dt>Résultats vérifiables</dt><dd>L’édition web et les artefacts publiés sont accessibles depuis la fiche Jarvis. La compatibilité est décrite pour chaque version.</dd></div>
-      <div><dt>Compétences</dt><dd>Développement logiciel, distribution web et documentation des limites de déploiement.</dd></div>
-    </dl>
-    <section class="case-decision"><h2>L’arbitrage</h2><p>Un premier téléchargement peut être coupé après plusieurs minutes. J’ai choisi un moteur local et des modèles publics figés par version. Cela évite un compte et une API de conversation payante, avec un téléchargement initial et une cadence dépendante de l’appareil.</p><figure class="case-proof"><img loading="lazy" src="/img/etudes/jarvis.webp" width="390" height="844" alt="Après une génération locale et le retour en français, les messages restent consultables. La conversation de cette capture a été créée pour l’essai."><figcaption>Après une génération locale et le retour en français, les messages restent consultables. La conversation de cette capture a été créée pour l’essai.</figcaption></figure><h2>Ce que j’ai vérifié</h2><p>Sur Linux, une interruption après 4 Mio a laissé le premier bloc de poids utilisable. La demande suivante a repris à l’octet 4 194 304. Après coupure du réseau, SmolLM2 a généré une seconde réponse.</p><div class="rf-actions"><a class="rf-btn" href="/jarvis/app/">Ouvrir Jarvis Local</a><a class="rf-btn rf-btn--outline" href="https://github.com/raphaelflipo/jarvis/blob/main/local-app/VERIFICATION.md">Consulter la vérification</a></div></section>
-    <div class="rf-actions"><a class="rf-btn" href="/jarvis/">Voir la fiche Jarvis</a><a class="rf-btn rf-btn--outline" href="/projets/">Tous les projets</a></div>
+    <div class="case-steps">
+      <section><h2>Le problème</h2><p>Jarvis est un projet personnel d’assistant conversationnel.</p><p>Un modèle local doit tenir compte du stockage, de la mémoire disponible et du temps de premier chargement.</p></section>
+      <section><h2>Ce que j’ai fait</h2><p>Séparer la vitrine, l’application web et les éditions natives. Tester les parcours disponibles sur chaque plateforme.</p><p>Une édition web et des versions candidates pour macOS, Windows et Android.</p></section>
+      <section><h2>Le résultat</h2><p>L’édition web et les artefacts publiés sont accessibles depuis la fiche Jarvis. La compatibilité est décrite pour chaque version.</p></section>
+    </div>
+    <dl class="case-facts"><div><dt>Mon rôle</dt><dd>Développer l’application et organiser les versions mises à disposition.</dd></div><div><dt>Outils</dt><dd>Swift, Python et MLX pour l’édition Mac. WebAssembly et JavaScript pour le navigateur.</dd></div></dl>
+    <section class="case-decision">
+      <div><h2>L’arbitrage</h2><p>Un premier téléchargement peut être coupé après plusieurs minutes. J’ai choisi un moteur local et des modèles publics figés par version. Cela évite un compte et une API de conversation payante, avec un téléchargement initial et une cadence dépendante de l’appareil.</p><h2>Ce que j’ai vérifié</h2><p>Sur Linux, une interruption après 4 Mio a laissé le premier bloc de poids utilisable. La demande suivante a repris à l’octet 4 194 304. Après coupure du réseau, SmolLM2 a généré une seconde réponse.</p></div>
+      <figure class="case-proof"><img loading="lazy" src="/img/etudes/jarvis.webp" width="390" height="844" alt="Après une génération locale et le retour en français, les messages restent consultables. La conversation de cette capture a été créée pour l’essai."><figcaption>Après une génération locale et le retour en français, les messages restent consultables. La conversation de cette capture a été créée pour l’essai.</figcaption></figure>
+    </section>
+    <div class="case-actions"><a class="rf-btn" href="/jarvis/app/">Ouvrir Jarvis Local</a><a class="rf-link" href="https://github.com/raphaelflipo/jarvis/blob/main/local-app/VERIFICATION.md">Consulter la vérification</a><a class="rf-link" href="/jarvis/">Voir la fiche Jarvis</a><a class="rf-link" href="/projets/">Tous les projets</a></div>
   </main>
   <footer class="rf-footer">
-    <div class="rf-shell rf-footer__inner"><a href="/telechargements/">Téléchargements</a><a href="/journal/">Journal de développement</a><a href="/statut/">État des services</a><a href="/confidentialite/">Confidentialité</a></div>
+    <div class="rf-shell rf-footer__inner"><span>© 2026 Raphaël Flipo</span><a href="/#contact">Me contacter</a><a href="/cv/">CV</a><a href="/projets/">Projets</a><a href="/journal/">Journal</a><a href="/telechargements/">Téléchargements</a><a href="/confidentialite/">Mentions légales et confidentialité</a></div>
   </footer>
 </body>
 </html>

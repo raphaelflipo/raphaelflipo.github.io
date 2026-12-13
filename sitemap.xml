@@ -459,4 +459,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://raphaelflipo.github.io/en/journal/developper-la-boussole/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raphaelflipo.github.io/journal/developper-la-boussole/" />
   </url>
+  <url>
+    <loc>https://raphaelflipo.github.io/en/projets/portfolio/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://raphaelflipo.github.io/projets/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://raphaelflipo.github.io/en/projets/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raphaelflipo.github.io/projets/portfolio/" />
+  </url>
+  <url>
+    <loc>https://raphaelflipo.github.io/projets/portfolio/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://raphaelflipo.github.io/projets/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://raphaelflipo.github.io/en/projets/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raphaelflipo.github.io/projets/portfolio/" />
+  </url>
 </urlset>
