@@ -153,10 +153,9 @@ async function checkCars(page, width) {
   page.on('response', onResponse);
   page.on('request', onRequest);
   try {
-    await page.goto(origin + '/#projets');
+    await page.goto(origin + '/studio-3d/');
     const generations = ['w16', 'w15', 'w14', 'w13'];
-    assert.deepEqual(await page.locator('#collection-mercedes .mercedes-year time').allTextContents(), ['2022', '2023', '2024', '2025']);
-    await page.locator('#collection-mercedes a[href="/mercedes-w16/"]').click();
+    await page.locator('main a[href="/mercedes-w16/"]').last().click();
     for (const [i, car] of generations.entries()) {
       const route = '/mercedes-' + car + '/';
       assert.equal(new URL(page.url()).pathname, route);

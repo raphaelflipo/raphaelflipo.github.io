@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Auditing an existing site, choosing what needs to change, then checking the result.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Redesigning this portfolio | Raphaël Flipo</title>
+  <link rel="canonical" href="https://raphaelflipo.github.io/en/projets/portfolio/">
+  <link rel="alternate" hreflang="fr" href="https://raphaelflipo.github.io/projets/portfolio/">
+  <link rel="alternate" hreflang="en" href="https://raphaelflipo.github.io/en/projets/portfolio/">
+  <link rel="alternate" hreflang="x-default" href="https://raphaelflipo.github.io/projets/portfolio/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Redesigning this portfolio | Raphaël Flipo">
+  <meta property="og:description" content="Auditing an existing site, choosing what needs to change, then checking the result.">
+  <meta property="og:url" content="https://raphaelflipo.github.io/en/projets/portfolio/">
+  <meta property="og:image" content="https://raphaelflipo.github.io/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Raphaël Flipo">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/refonte.css">
+  <link rel="stylesheet" href="/assets/projets.css">
+  <script src="/assets/theme.js"></script>
+  <script src="/assets/menu.js?v=7" defer></script>
+  <link rel="stylesheet" href="/assets/portfolio-v4.css">
+</head>
+<body class="rf-catalogue">
+  <a class="rf-skip" href="#contenu">Skip to content</a>
+  <header class="rf-header" data-portfolio-nav>
+    <div class="rf-shell rf-header__inner">
+      <a class="rf-brand" href="/en/">Raphaël <span>Flipo.</span></a>
+      <nav class="rf-nav rf-nav--desktop" aria-label="Main navigation">
+        <a href="/en/projets/">Projects</a>
+        <a href="/en/studio-3d/">3D Studio</a>
+        <a href="/en/#parcours">Career</a>
+        <a href="/cv/en/">CV</a>
+        <a href="/en/#contact">Contact</a>
+        <a class="rf-search-link" href="/en/projets/#projet-recherche" data-search-link>Search</a>
+      </nav>
+      <div class="rf-nav-tools">
+        <a class="rf-lang" href="/projets/portfolio/" lang="fr" hreflang="fr" aria-label="FR, Français">FR</a>
+        <button class="rf-theme-button" id="theme-toggle" type="button" aria-label="Dark theme" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+          </svg>
+        </button>
+        <details class="rf-menu">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile navigation">
+            <a href="/en/projets/">Projects</a>
+            <a href="/en/studio-3d/">3D Studio</a>
+            <a href="/en/#parcours">Career</a>
+            <a href="/cv/en/">CV</a>
+            <a href="/en/#contact">Contact</a>
+            <a class="rf-search-link" href="/en/projets/#projet-recherche" data-search-link>Search</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" class="rf-shell rf-detail" tabindex="-1">
+    <div class="rf-detail__intro"><h1>Redesigning this portfolio</h1><p class="rf-detail__lead">Auditing an existing site, choosing what needs to change, then checking the result.</p></div>
+    <div class="case-compare">
+      <figure><img src="/img/etudes/portfolio-avant.webp" alt="Home page before the redesign" width="1200" height="750" fetchpriority="high"><figcaption>Before: an unreadable capture and a lot of empty space.</figcaption></figure>
+      <figure><img src="/img/etudes/portfolio-apres.webp" alt="Home page after the redesign" width="1200" height="750"><figcaption>After: the preview fills the card and shows the real demo.</figcaption></figure>
+    </div>
+    <div class="case-steps">
+      <section><h2>The problem</h2><p>The site was fast, but the home page was mostly about Formula 1. Text between 7 and 11 px was hard to read on a phone.</p></section>
+      <section><h2>What I did</h2><p>I started from an audit of 101 pages covering security, speed, accessibility, search visibility and reading on a phone. The issues were ranked by severity, then fixed and released in small steps.</p></section>
+      <section><h2>The result</h2><p>The accessibility issues found by automated checks are gone, and the page no longer moves while loading.</p></section>
+    </div>
+    <dl class="case-facts"><div><dt>My role</dt><dd>Setting the goals, choosing the fixes and approving the copy.</dd></div><div><dt>Tools</dt><dd>HTML, CSS, JavaScript, Lighthouse and axe-core. Audit and fixes carried out with Claude Code.</dd></div></dl>
+    <section class="case-decision">
+      <table class="case-figures"><caption>Live measurements, 12 and 13 December 2026</caption><thead><tr><th scope="col">Measurement</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Pages with a detected accessibility issue, out of 101</th><td>99</td><td>0</td></tr><tr><th scope="row">Lighthouse performance score, home page on a phone</th><td>97</td><td>100</td></tr><tr><th scope="row">Layout shift while loading (CLS), home page on a phone</th><td>0.11</td><td>0</td></tr></tbody></table>
+      <div><h2>What these figures leave out</h2><p>Automated tools do not catch everything. Screen readers and Safari on iPhone still need testing on real devices.</p></div>
+    </section>
+    <div class="case-actions"><a class="rf-btn" href="mailto:r.flipob@gmail.com?subject=A%20website%20project">Tell me about your website</a><a class="rf-link" href="https://github.com/raphaelflipo/raphaelflipo.github.io/pulls?q=is%3Apr+is%3Amerged">View the changes</a><a class="rf-link" href="/en/projets/">All projects</a></div>
+  </main>
+  <footer class="rf-footer">
+    <div class="rf-shell rf-footer__inner"><span>© 2026 Raphaël Flipo</span><a href="/en/#contact">Contact me</a><a href="/cv/en/">CV</a><a href="/en/projets/">Projects</a><a href="/en/journal/">Journal</a><a href="/en/telechargements/">Downloads</a><a href="/en/confidentialite/">Legal notice and privacy</a></div>
+  </footer>
+</body>
+</html>

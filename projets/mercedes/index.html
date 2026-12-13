@@ -66,24 +66,22 @@
   </header>
   <main id="contenu" class="rf-shell rf-detail" tabindex="-1">
     <div class="rf-detail__intro"><h1>Mercedes W13–W16</h1><p class="rf-detail__lead">Reconstituer et comparer quatre générations de Mercedes en Formule 1.</p></div>
-    <figure class="rf-case-image"><img src="/mercedes-w16/studio-800.webp" alt="" width="800" height="450"></figure>
-    <dl class="rf-case-study">
-      <div><dt>Contexte</dt><dd>Les quatre modèles représentent des configurations de Grands Prix de 2022 à 2025.</dd></div>
-      <div><dt>Problème</dt><dd>Des rendus individuels donnent peu de repères pour comprendre l’évolution des volumes.</dd></div>
-      <div><dt>Objectif</dt><dd>Permettre d’examiner les mêmes zones avec une vue cohérente et des sources accessibles.</dd></div>
-      <div><dt>Méthode</dt><dd>Examiner les photographies et les présentations techniques, modéliser dans Blender puis vérifier les exports dans le navigateur.</dd></div>
-      <div><dt>Mon rôle</dt><dd>Réaliser les modèles personnels, préparer les fichiers web et construire la présentation.</dd></div>
-      <div><dt>Outils</dt><dd>Blender, glTF/GLB, JavaScript, Three.js et WebGL.</dd></div>
-      <div><dt>Solution</dt><dd>Un studio, des vues individuelles et un comparateur avec superposition et synchronisation des caméras.</dd></div>
-      <div><dt>Résultats vérifiables</dt><dd>Quatre modèles et un comparateur sont consultables. Les dossiers distinguent les références publiques des géométries reconstituées.</dd></div>
-      <div><dt>Compétences</dt><dd>Modélisation de surfaces, analyse de références et expérimentation sur le rendu web.</dd></div>
-    </dl>
-    <section class="case-decision"><h2>L’arbitrage</h2><p>Sur deux vues de trois quarts, la perspective suffit à faire paraître un ponton plus large. Pour comparer les W15 et W16, j’ai retenu un cadrage commun et deux configurations de course identifiées. Pour montrer une pièce, je repars de ses triangles dans le modèle publié.</p><figure class="case-proof"><img loading="lazy" src="/img/etudes/mercedes.webp" width="324" height="258" alt="W16 de Melbourne. La capture isole l’aileron avant. Les fentes se lisent dans les espaces entre les profils turquoise."><figcaption>W16 de Melbourne. La capture isole l’aileron avant. Les fentes se lisent dans les espaces entre les profils turquoise.</figcaption></figure><h2>Ce que j’ai vérifié</h2><p>Les sources Blender conservent les objets. Le navigateur utilise un index de triangles séparé, ce qui permet de garder les variantes et la livrée originales.</p><div class="rf-actions"><a class="rf-btn" href="/mercedes-w16/composants/?piece=frontWing&mode=isolate">Ouvrir cette sélection</a><a class="rf-btn rf-btn--outline" href="https://github.com/raphaelflipo/raphaelflipo.github.io/tree/main/assets/composants">Consulter la vérification</a></div></section>
-    <div class="rf-actions"><a class="rf-btn" href="/studio-3d/">Visiter le studio</a><a class="rf-btn rf-btn--outline" href="/projets/">Tous les projets</a></div>
+    <figure class="rf-case-image"><img src="/mercedes-w16/studio.webp" srcset="/mercedes-w16/studio-800.webp 800w, /mercedes-w16/studio.webp 1920w" sizes="(max-width: 900px) 100vw, 1240px" alt="" width="1920" height="1080" fetchpriority="high"></figure>
+    <div class="case-steps">
+      <section><h2>Le problème</h2><p>Les quatre modèles représentent des configurations de Grands Prix de 2022 à 2025.</p><p>Des rendus individuels donnent peu de repères pour comprendre l’évolution des volumes.</p></section>
+      <section><h2>Ce que j’ai fait</h2><p>Examiner les photographies et les présentations techniques, modéliser dans Blender puis vérifier les exports dans le navigateur.</p><p>Un studio, des vues individuelles et un comparateur avec superposition et synchronisation des caméras.</p></section>
+      <section><h2>Le résultat</h2><p>Quatre modèles et un comparateur sont consultables. Les dossiers distinguent les références publiques des géométries reconstituées.</p></section>
+    </div>
+    <dl class="case-facts"><div><dt>Mon rôle</dt><dd>Réaliser les modèles personnels, préparer les fichiers web et construire la présentation.</dd></div><div><dt>Outils</dt><dd>Blender, glTF/GLB, JavaScript, Three.js et WebGL.</dd></div></dl>
+    <section class="case-decision">
+      <div><h2>L’arbitrage</h2><p>Sur deux vues de trois quarts, la perspective suffit à faire paraître un ponton plus large. Pour comparer les W15 et W16, j’ai retenu un cadrage commun et deux configurations de course identifiées. Pour montrer une pièce, je repars de ses triangles dans le modèle publié.</p><h2>Ce que j’ai vérifié</h2><p>Les sources Blender conservent les objets. Le navigateur utilise un index de triangles séparé, ce qui permet de garder les variantes et la livrée originales.</p></div>
+      <figure class="case-proof"><img loading="lazy" src="/img/etudes/mercedes.webp" width="324" height="258" alt="W16 de Melbourne. La capture isole l’aileron avant. Les fentes se lisent dans les espaces entre les profils turquoise."><figcaption>W16 de Melbourne. La capture isole l’aileron avant. Les fentes se lisent dans les espaces entre les profils turquoise.</figcaption></figure>
+    </section>
+    <div class="case-actions"><a class="rf-btn" href="/mercedes-w16/composants/?piece=frontWing&mode=isolate">Ouvrir cette sélection</a><a class="rf-link" href="https://github.com/raphaelflipo/raphaelflipo.github.io/tree/main/assets/composants">Consulter la vérification</a><a class="rf-link" href="/studio-3d/">Visiter le studio</a><a class="rf-link" href="/projets/">Tous les projets</a></div>
     <p class="rf-legal-note">Projet personnel non officiel, sans lien avec Mercedes-AMG PETRONAS F1 Team, Formula 1 ou la FIA. Les marques et logos appartiennent à leurs titulaires.</p>
   </main>
   <footer class="rf-footer">
-    <div class="rf-shell rf-footer__inner"><a href="/telechargements/">Téléchargements</a><a href="/journal/">Journal de développement</a><a href="/statut/">État des services</a><a href="/confidentialite/">Confidentialité</a></div>
+    <div class="rf-shell rf-footer__inner"><span>© 2026 Raphaël Flipo</span><a href="/#contact">Me contacter</a><a href="/cv/">CV</a><a href="/projets/">Projets</a><a href="/journal/">Journal</a><a href="/telechargements/">Téléchargements</a><a href="/confidentialite/">Mentions légales et confidentialité</a></div>
   </footer>
 </body>
 </html>

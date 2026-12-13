@@ -8,7 +8,7 @@ const channel = name === 'chrome' || name === 'msedge' ? name : undefined;
 const origin = 'http://127.0.0.1:8773';
 const server = spawn('python3', ['-m', 'http.server', '8773', '--bind', '127.0.0.1'], { stdio: 'ignore' });
 const routes = [
-  '/', '/en/', '/projets/', '/en/projets/',
+  '/', '/en/', '/projets/', '/en/projets/', '/projets/portfolio/', '/en/projets/mercedes/',
   '/telechargements/', '/en/telechargements/', '/journal/', '/en/journal/', '/statut/',
   '/ingenierie/', '/en/ingenierie/w16/', '/mercedes-w16/composants/', '/en/mercedes-w15/composants/', '/cv/en/', '/studio-3d/', '/en/jarvis/',
 ];
@@ -43,12 +43,12 @@ try {
   }
 
   await page.goto(origin + '/projets/');
-  await page.locator('#projet-recherche').fill('melbourne');
+  await page.locator('#projet-recherche').fill('blender');
   assert.equal(await page.locator('[data-project]:visible').count(), 1);
   await page.locator('#projet-categorie').selectOption('logiciel');
   assert.equal(await page.locator('[data-project]:visible').count(), 0);
   await page.getByRole('button', { name: 'Effacer', exact: true }).click();
-  assert.equal(await page.locator('[data-project]:visible').count(), 10);
+  assert.equal(await page.locator('[data-project]:visible').count(), 5);
 
   await page.goto(origin + '/en/');
   await page.keyboard.press('Control+k');
