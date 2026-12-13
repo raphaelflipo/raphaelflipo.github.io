@@ -115,8 +115,11 @@ ${links('            ')}
   </header>
   <main class="rf-shell eng-main" id="contenu" tabindex="-1">
 ${body}
+    <p class="rf-legal-note">${text(lang, 'Projet personnel non officiel, sans lien avec Mercedes-AMG PETRONAS F1 Team, Formula 1 ou la FIA.', 'Unofficial personal project, not affiliated with the Mercedes-AMG PETRONAS F1 Team, Formula 1 or the FIA.')}</p>
   </main>
-  <footer class="rf-footer"><div class="rf-shell rf-footer__inner"><span>${text(lang, 'Projet personnel non officiel de Raphaël Flipo, sans lien avec Mercedes-AMG PETRONAS F1 Team, Formula 1 ou la FIA', 'Unofficial personal project by Raphaël Flipo, not affiliated with the Mercedes-AMG PETRONAS F1 Team, Formula 1 or the FIA')}</span><a href="${base}/confidentialite/">${text(lang, 'Confidentialité', 'Privacy')}</a></div></footer>
+  <footer class="rf-footer">
+    ${text(lang, '<div class="rf-shell rf-footer__inner"><span>© 2026 Raphaël Flipo</span><a href="/#contact">Me contacter</a><a href="/cv/">CV</a><a href="/projets/">Projets</a><a href="/journal/">Journal</a><a href="/telechargements/">Téléchargements</a><a href="/confidentialite/">Mentions légales et confidentialité</a></div>', '<div class="rf-shell rf-footer__inner"><span>© 2026 Raphaël Flipo</span><a href="/en/#contact">Contact me</a><a href="/cv/en/">CV</a><a href="/en/projets/">Projects</a><a href="/en/journal/">Journal</a><a href="/en/telechargements/">Downloads</a><a href="/en/confidentialite/">Legal notice and privacy</a></div>')}
+  </footer>
 </body>
 </html>
 `;

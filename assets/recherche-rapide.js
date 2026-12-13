@@ -5,6 +5,7 @@ const entries = [
   ['/projets/la-boussole/', 'Étude de cas La Boussole', 'La Boussole case study', 'covoiturage scout carpool'],
   ['/la-boussole/', 'La Boussole', 'La Boussole', 'transport application'],
   ['/projets/jarvis/', 'Étude de cas Jarvis', 'Jarvis case study', 'modèle local offline'],
+  ['/projets/portfolio/', 'Refonte de ce portfolio', 'Redesigning this portfolio', 'site web website audit création refonte redesign'],
   ['/projets/mercedes/', 'Étude de cas Mercedes', 'Mercedes case study', 'blender comparateur aileron'],
   ['/jarvis/', 'Jarvis', 'Jarvis', 'logiciel software assistant'],
   ['/studio-3d/', 'Studio 3D', '3D Studio', 'blender formules f1 garage'],

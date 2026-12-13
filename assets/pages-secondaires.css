@@ -103,3 +103,9 @@
 .cv-toolbar .language-switch a { display: inline-flex; align-items: center; }
 /* Place réservée : le script révèle « Imprimer » après le premier rendu. */
 .cv-toolbar .btn[data-print][hidden] { display: inline-flex !important; visibility: hidden; }
+@media screen {
+  .cv-page .cv-document h2 { font-family: inherit; font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; text-transform: none; }
+  .cv-page .entry-date, .cv-page .cv-contact { font-size: .85rem; }
+}
+@media (max-width: 570px) { .cv-page .rf-cv-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media print { .cv-page .rf-footer { display: none; } }

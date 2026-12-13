@@ -67,22 +67,20 @@
   <main id="contenu" class="rf-shell rf-detail" tabindex="-1">
     <div class="rf-detail__intro"><h1>La Boussole</h1><p class="rf-detail__lead">Organiser en groupe les places en voiture avant un week-end scout.</p></div>
     <figure class="rf-case-image"><img src="/img/boussole-demo-fr.webp" alt="" width="1200" height="575"></figure>
-    <dl class="rf-case-study">
-      <div><dt>Contexte</dt><dd>La préparation d’un week-end scout implique plusieurs familles et conducteurs.</dd></div>
-      <div><dt>Problème</dt><dd>Une information de trajet dispersée rend difficile le suivi des places et des annulations.</dd></div>
-      <div><dt>Objectif</dt><dd>Rassembler les trajets, les demandes et les places disponibles dans un même espace.</dd></div>
-      <div><dt>Méthode</dt><dd>Partir des cas concrets du groupe, puis tester avec des événements et des profils fictifs.</dd></div>
-      <div><dt>Mon rôle</dt><dd>Concevoir et développer l’application et sa vitrine.</dd></div>
-      <div><dt>Outils</dt><dd>C++, Qt, QML et Firebase.</dd></div>
-      <div><dt>Solution</dt><dd>Une application de covoiturage privé et une démonstration web séparée.</dd></div>
-      <div><dt>Résultats vérifiables</dt><dd>La démo publique 1.0 permet d’essayer une réservation, une annulation et une liste d’attente avec des données fictives. Les applications natives sont en validation sur invitation.</dd></div>
-      <div><dt>Compétences</dt><dd>Analyse des usages, développement multiplateforme et validation de parcours.</dd></div>
-    </dl>
-    <section class="case-decision"><h2>L’arbitrage</h2><p>Lorsqu’un parent réserve pour deux personnes, la famille et le conducteur ont besoin du même décompte. J’ai commencé par un scénario fictif qui rend une place prise ou rendue immédiatement visible. Le guide pilote prévoit ensuite les rôles et les observations à recueillir.</p><figure class="case-proof"><img loading="lazy" src="/img/etudes/la-boussole.webp" width="390" height="844" alt="La famille fictive a réservé deux places. L’action d’annulation et le nombre de places disponibles permettent de vérifier le changement."><figcaption>La famille fictive a réservé deux places. L’action d’annulation et le nombre de places disponibles permettent de vérifier le changement.</figcaption></figure><h2>Ce que j’ai vérifié</h2><p>Le test français et anglais a réservé puis rendu deux places dans un même navigateur. La synchronisation entre deux appareils et la gestion des accès du service réel demandent un essai de pilote distinct.</p><div class="rf-actions"><a class="rf-btn" href="/la-boussole/demo.html">Essayer le parcours famille</a><a class="rf-btn rf-btn--outline" href="https://github.com/raphaelflipo/la-boussole/blob/main/scripts/demo-smoke.cjs">Consulter la vérification</a></div></section>
-    <div class="rf-actions"><a class="rf-btn" href="/la-boussole/">Voir la vitrine</a><a class="rf-btn rf-btn--outline" href="/projets/">Tous les projets</a></div>
+    <div class="case-steps">
+      <section><h2>Le problème</h2><p>La préparation d’un week-end scout implique plusieurs familles et conducteurs.</p><p>Une information de trajet dispersée rend difficile le suivi des places et des annulations.</p></section>
+      <section><h2>Ce que j’ai fait</h2><p>Partir des cas concrets du groupe, puis tester avec des événements et des profils fictifs.</p><p>Une application de covoiturage privé et une démonstration web séparée.</p></section>
+      <section><h2>Le résultat</h2><p>La démo publique 1.0 permet d’essayer une réservation, une annulation et une liste d’attente avec des données fictives. Les applications natives sont en validation sur invitation.</p></section>
+    </div>
+    <dl class="case-facts"><div><dt>Mon rôle</dt><dd>Concevoir et développer l’application et sa vitrine.</dd></div><div><dt>Outils</dt><dd>C++, Qt, QML et Firebase.</dd></div></dl>
+    <section class="case-decision">
+      <div><h2>L’arbitrage</h2><p>Lorsqu’un parent réserve pour deux personnes, la famille et le conducteur ont besoin du même décompte. J’ai commencé par un scénario fictif qui rend une place prise ou rendue immédiatement visible. Le guide pilote prévoit ensuite les rôles et les observations à recueillir.</p><h2>Ce que j’ai vérifié</h2><p>Le test français et anglais a réservé puis rendu deux places dans un même navigateur. La synchronisation entre deux appareils et la gestion des accès du service réel demandent un essai de pilote distinct.</p></div>
+      <figure class="case-proof"><img loading="lazy" src="/img/etudes/la-boussole.webp" width="390" height="844" alt="La famille fictive a réservé deux places. L’action d’annulation et le nombre de places disponibles permettent de vérifier le changement."><figcaption>La famille fictive a réservé deux places. L’action d’annulation et le nombre de places disponibles permettent de vérifier le changement.</figcaption></figure>
+    </section>
+    <div class="case-actions"><a class="rf-btn" href="/la-boussole/demo.html">Essayer le parcours famille</a><a class="rf-link" href="https://github.com/raphaelflipo/la-boussole/blob/main/scripts/demo-smoke.cjs">Consulter la vérification</a><a class="rf-link" href="/la-boussole/">Voir la vitrine</a><a class="rf-link" href="/projets/">Tous les projets</a></div>
   </main>
   <footer class="rf-footer">
-    <div class="rf-shell rf-footer__inner"><a href="/telechargements/">Téléchargements</a><a href="/journal/">Journal de développement</a><a href="/statut/">État des services</a><a href="/confidentialite/">Confidentialité</a></div>
+    <div class="rf-shell rf-footer__inner"><span>© 2026 Raphaël Flipo</span><a href="/#contact">Me contacter</a><a href="/cv/">CV</a><a href="/projets/">Projets</a><a href="/journal/">Journal</a><a href="/telechargements/">Téléchargements</a><a href="/confidentialite/">Mentions légales et confidentialité</a></div>
   </footer>
 </body>
 </html>

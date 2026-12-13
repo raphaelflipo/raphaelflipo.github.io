@@ -60,7 +60,7 @@ const searchLinks = [...document.querySelectorAll('[data-search-link]')];
 const canOpenSearch = typeof HTMLDialogElement !== 'undefined' && typeof HTMLDialogElement.prototype.showModal === 'function';
 async function openQuickSearch(opener) {
   try {
-    const { openSearch } = await import('/assets/recherche-rapide.js?v=7');
+    const { openSearch } = await import('/assets/recherche-rapide.js?v=8');
     openSearch(opener);
   } catch {
     location.assign(document.documentElement.lang === 'en' ? '/en/projets/#projet-recherche' : '/projets/#projet-recherche');
